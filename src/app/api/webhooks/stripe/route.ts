@@ -1,5 +1,5 @@
 import type Stripe from "stripe";
-import { failPayment, syncSession } from "@/features/pagos/settle";
+import { failPayment, syncSession, syncSubscription } from "@/features/pagos/settle";
 import { getStripe } from "@/features/pagos/stripe";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -36,6 +36,17 @@ export async function POST(request: Request) {
       if (paymentId) await failPayment(paymentId);
       break;
     }
+    case "invoice.paid": {
+      const subscription = event.data.object.parent?.subscription_details?.subscription;
+      if (subscription) {
+        await syncSubscription(typeof subscription === "string" ? subscription : subscription.id, event.data.object.id);
+      }
+      break;
+    }
+    case "customer.subscription.updated":
+    case "customer.subscription.deleted":
+      await syncSubscription(event.data.object.id);
+      break;
     case "charge.refunded": {
       // `refunded` solo es cierto cuando se ha devuelto todo.
       const { refunded, payment_intent: intent } = event.data.object;

@@ -2,12 +2,17 @@
 export const targetKinds = ["course", "level", "module"] as const;
 export type TargetKind = (typeof targetKinds)[number];
 
+export const plans = ["once", "monthly"] as const;
+export type Plan = (typeof plans)[number];
+
 export type PaymentOption = {
   kind: TargetKind;
   id: string;
   title: string;
-  /** Nulo: a consultar. */
+  /** Pago único. Con los dos precios nulos: a consultar. */
   priceCents: number | null;
+  /** Cuota mensual. */
+  monthlyPriceCents: number | null;
   currency: string;
 };
 

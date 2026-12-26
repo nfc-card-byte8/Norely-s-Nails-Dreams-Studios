@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildCourse, nextLesson, paymentOptions, percent, type CourseRow } from "./syllabus";
 
-const row = (id: string, position = 0, published = true) => ({ id, title: id, summary: "", position, published, price_cents: null, currency: "eur" });
+const row = (id: string, position = 0, published = true) => ({ id, title: id, summary: "", position, published, price_cents: null, monthly_price_cents: null, currency: "eur" });
 const course: CourseRow = {
   ...row("curso"),
   slug: "curso",

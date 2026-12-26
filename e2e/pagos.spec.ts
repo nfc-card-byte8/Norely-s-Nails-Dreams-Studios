@@ -13,10 +13,10 @@ async function must<T>(query: PromiseLike<{ data: T; error: unknown }>) {
   return data as NonNullable<T>;
 }
 
-async function createCourse(priceCents: number | null) {
+async function createCourse(priceCents: number | null, monthlyPriceCents: number | null = null) {
   const slug = `curso-${randomUUID()}`;
   return must(
-    db.from("courses").insert({ slug, title: "Manicura de prueba", published: true, price_cents: priceCents }).select().single(),
+    db.from("courses").insert({ slug, title: "Manicura de prueba", published: true, price_cents: priceCents, monthly_price_cents: monthlyPriceCents }).select().single(),
   );
 }
 
@@ -160,4 +160,57 @@ test("comprar en la tienda: cesta, pago, pedido y existencias", async ({ page, r
   await expect(page.getByText(`2 × ${name}`)).toBeVisible();
   await expect(page.getByText("Pagado, en preparación")).toBeVisible();
   await expect(page.getByRole("link", { name: "Cesta", exact: true })).toBeVisible();
+});
+
+test("cuota mensual: abre, se renueva, falla, se gestiona y termina", async ({ page, request }) => {
+  await fakeStripeForm(page);
+  const course = await createCourse(12000, 2500);
+  const day = 24 * 60 * 60 * 1000;
+  const expiry = async () =>
+    new Date((await must(db.from("access_grants").select("expires_at").eq("course_id", course.id).single())).expires_at!).getTime();
+
+  await page.goto(`/cursos/${course.slug}`);
+  await expect(page.getByText(/120,00.€ o 25,00.€ al mes/)).toBeVisible();
+  await signIn(page, await createUser("client"));
+  await expect(page).toHaveURL(/\/alumna$/);
+  const path = `/pagar/course/${course.id}`;
+  await page.goto(path);
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: /25,00.€ al mes/ }).click();
+  await expect(dialog.getByText("Formulario de Stripe")).toBeVisible();
+  const session = stripe.last();
+  expect(session).toMatchObject({ mode: "subscription", interval: "month", amount_total: 2500 });
+
+  const { subscription } = stripe.payMonth(session, new Date(Date.now() + 30 * day));
+  await page.goto(stripe.returnUrl(session));
+  await expect(page.getByRole("heading", { name: "Pago recibido" })).toBeVisible();
+  expect(await sendEvent(request, "checkout.session.completed", session)).toBe(200);
+  expect(await activeGrants(course.id)).toBe(1);
+  const first = await expiry();
+
+  const { invoice, subscription: renewed } = stripe.payMonth(session, new Date(Date.now() + 60 * day));
+  expect(renewed.id).toBe(subscription.id);
+  expect(await sendEvent(request, "invoice.paid", invoice)).toBe(200);
+  expect(await activeGrants(course.id)).toBe(1);
+  expect(Math.round((await expiry() - first) / day)).toBe(30);
+
+  // Falla un cobro y vence el acceso: no se puede abrir otra cuota encima.
+  renewed.status = "past_due";
+  expect(await sendEvent(request, "customer.subscription.updated", renewed)).toBe(200);
+  await must(
+    db.from("access_grants").update({ starts_at: new Date(Date.now() - 9 * day).toISOString(), expires_at: new Date(Date.now() - day).toISOString() }).eq("course_id", course.id).select(),
+  );
+  await page.goto(path);
+  await dialog.getByRole("button", { name: /Pagar 120,00/ }).click();
+  await expect(dialog.getByText("Tienes una cuota en marcha sin cobrar.")).toBeVisible();
+
+  await page.goto("/alumna/cuotas");
+  await expect(page.getByText("No hemos podido cobrar la última cuota.")).toBeVisible();
+  await page.getByRole("button", { name: "Cambiar tarjeta o darme de baja" }).click();
+  await expect(page).toHaveURL(/portal=cus_prueba/);
+
+  renewed.status = "canceled";
+  expect(await sendEvent(request, "customer.subscription.deleted", renewed)).toBe(200);
+  await page.goto("/alumna/cuotas");
+  await expect(page.getByText("Terminada")).toBeVisible();
 });

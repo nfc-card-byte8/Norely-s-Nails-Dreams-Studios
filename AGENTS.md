@@ -60,7 +60,7 @@ hace falta, en un cambio pequeño. El menú de cada área está en su `nav.ts`.
 - Cada cambio es una migración nueva (`npx supabase migration new nombre`). Las tablas nuevas no se exponen solas:
   activa RLS, concede permisos y añade pruebas en `supabase/tests`.
 - Después, `npm run db:types`.
-- `price_cents` nulo significa «A consultar»; usa `formatPrice`.
+- `price_cents` y `monthly_price_cents` nulos significan «A consultar»; usa `formatPrice` o `formatPrices`.
 - Los archivos van en depósitos privados con las rutas que indica el final de la migración base. Se entregan con
   enlaces firmados de corta duración. En el plan gratuito cada archivo admite 50 MB; un vídeo mayor va como
   `source = 'external'`.
@@ -70,6 +70,8 @@ hace falta, en un cambio pequeño. El menú de cada área está en su `nav.ts`.
 - Para cobrar contenido, enlaza a `/pagar/{course|level|module}/{id}?volver=/ruta` o usa `CoursePayment`.
 - El importe sale siempre de la base de datos. Un pago nace `pending` y solo lo cambian `settle_payment`,
   `fail_payment` y `refund_payment`, que se pueden repetir sin efecto. Las llaman el webhook y `/pago/resultado`.
+- Una cuota mensual es una fila de `subscriptions`. `syncSubscription` lee siempre su estado actual en Stripe; cada
+  factura pagada crea un pago y amplía el único `access_grants` de esa cuota, con dos días de margen.
 - `create_order` descuenta `products.stock` al empezar la compra; si no se paga, `fail_payment` lo devuelve.
 - `e2e/stripe.ts` simula Stripe. No comprueba el formulario real: eso se prueba con claves de prueba.
 

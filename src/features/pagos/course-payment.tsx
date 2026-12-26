@@ -7,7 +7,7 @@ import { formatPrice } from "@/lib/format";
 import { startCoursePayment } from "./actions";
 import type { StartResult } from "./checkout";
 import { CheckoutFrame, PaymentDialog } from "./payment-dialog";
-import { kindLabel, type PaymentOption } from "./targets";
+import { kindLabel, type PaymentOption, type Plan } from "./targets";
 
 /** Ventana de pago del contenido bloqueado. Se abre sola al cargar la página. */
 export function CoursePayment({ options, returnTo }: { options: PaymentOption[]; returnTo: string }) {
@@ -16,12 +16,12 @@ export function CoursePayment({ options, returnTo }: { options: PaymentOption[];
   const [result, setResult] = useState<StartResult | null>(null);
   const [pending, startTransition] = useTransition();
 
-  function choose(option: PaymentOption) {
+  function choose(option: PaymentOption, plan: Plan) {
     setChosen(option);
     setResult(null);
     startTransition(async () => {
       try {
-        setResult(await startCoursePayment({ kind: option.kind, id: option.id, returnTo }));
+        setResult(await startCoursePayment({ kind: option.kind, id: option.id, plan, returnTo }));
       } catch {
         setResult({ error: "Se ha perdido la conexión. Prueba otra vez." });
       }
@@ -51,18 +51,31 @@ export function CoursePayment({ options, returnTo }: { options: PaymentOption[];
                       <p className="text-sm text-tinta-suave">{kindLabel[option.kind]}</p>
                       <p className="font-semibold">{option.title}</p>
                     </div>
-                    {option.priceCents === null ? (
-                      <Link href="/contacto" className="inline-flex min-h-11 items-center font-semibold text-oro-hondo underline underline-offset-4">
-                        Precio a consultar
-                      </Link>
-                    ) : (
-                      <Button type="button" onClick={() => choose(option)}>
-                        Pagar {formatPrice(option.priceCents, option.currency)}
-                      </Button>
-                    )}
+                    <div className="flex flex-wrap gap-2">
+                      {option.priceCents !== null && (
+                        <Button type="button" onClick={() => choose(option, "once")}>
+                          Pagar {formatPrice(option.priceCents, option.currency)}
+                        </Button>
+                      )}
+                      {option.monthlyPriceCents !== null && (
+                        <Button type="button" variant="linea" onClick={() => choose(option, "monthly")}>
+                          {formatPrice(option.monthlyPriceCents, option.currency)} al mes
+                        </Button>
+                      )}
+                      {option.priceCents === null && option.monthlyPriceCents === null && (
+                        <Link href="/contacto" className="inline-flex min-h-11 items-center font-semibold text-oro-hondo underline underline-offset-4">
+                          Precio a consultar
+                        </Link>
+                      )}
+                    </div>
                   </li>
                 ))}
               </ul>
+              {options.some((option) => option.monthlyPriceCents !== null) && (
+                <p className="mt-4 text-sm text-tinta-suave">
+                  La cuota se cobra cada mes hasta que te des de baja. Puedes hacerlo cuando quieras en «Mis cuotas».
+                </p>
+              )}
             </>
           )}
         </PaymentDialog>

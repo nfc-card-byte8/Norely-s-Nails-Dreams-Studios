@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Nail } from "@/components/nail";
 import { getCourse, mediaUrl } from "@/features/publico/courses";
 import { EnrollLink } from "@/features/publico/enroll-link";
-import { formatPrice } from "@/lib/format";
+import { formatPrices } from "@/lib/format";
 
 export async function generateMetadata({ params }: PageProps<"/cursos/[slug]">): Promise<Metadata> {
   const course = await getCourse((await params).slug);
@@ -28,9 +28,9 @@ export default async function CoursePage({ params }: PageProps<"/cursos/[slug]">
             <h1 className="max-w-3xl text-titular-l">{course.title}</h1>
             {course.summary && <p className="mt-6 max-w-xl text-lg text-tinta-suave">{course.summary}</p>}
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <EnrollLink kind="course" id={course.id} slug={slug} priceCents={course.price_cents} />
+              <EnrollLink kind="course" id={course.id} slug={slug} priceCents={course.price_cents ?? course.monthly_price_cents} />
               <p>
-                Curso completo: <strong>{formatPrice(course.price_cents, course.currency).toLowerCase()}</strong>
+                Curso completo: <strong>{formatPrices(course.price_cents, course.monthly_price_cents, course.currency).toLowerCase()}</strong>
               </p>
             </div>
           </div>
@@ -63,10 +63,10 @@ export default async function CoursePage({ params }: PageProps<"/cursos/[slug]">
                     <div>
                       <h3 className="text-titular-s">{level.title}</h3>
                       {level.summary && <p className="mt-1 max-w-prose text-tinta-suave">{level.summary}</p>}
-                      <p className="mt-2 font-semibold">{formatPrice(level.price_cents, level.currency)}</p>
+                      <p className="mt-2 font-semibold">{formatPrices(level.price_cents, level.monthly_price_cents, level.currency)}</p>
                     </div>
-                    {level.price_cents !== null && (
-                      <EnrollLink kind="level" id={level.id} slug={slug} priceCents={level.price_cents} variant="linea" />
+                    {(level.price_cents ?? level.monthly_price_cents) !== null && (
+                      <EnrollLink kind="level" id={level.id} slug={slug} priceCents={level.price_cents ?? level.monthly_price_cents} variant="linea" />
                     )}
                   </div>
                   <ul className="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-2">
@@ -81,10 +81,10 @@ export default async function CoursePage({ params }: PageProps<"/cursos/[slug]">
                             ))}
                           </ul>
                         )}
-                        {module.price_cents !== null && (
+                        {(module.price_cents ?? module.monthly_price_cents) !== null && (
                           <div className="mt-4 flex flex-wrap items-center gap-4">
-                            <EnrollLink kind="module" id={module.id} slug={slug} priceCents={module.price_cents} variant="linea" />
-                            <p>{formatPrice(module.price_cents, module.currency)}</p>
+                            <EnrollLink kind="module" id={module.id} slug={slug} priceCents={module.price_cents ?? module.monthly_price_cents} variant="linea" />
+                            <p>{formatPrices(module.price_cents, module.monthly_price_cents, module.currency)}</p>
                           </div>
                         )}
                       </li>

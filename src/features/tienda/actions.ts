@@ -31,7 +31,7 @@ export async function startOrderPayment(raw: z.input<typeof input>): Promise<Sta
       .not("order_id", "is", null);
     if (pending.error) throw pending.error;
     for (const payment of pending.data) {
-      if ((await closePending(payment)) === "paid") {
+      if ((await closePending({ table: "payments", id: payment.id, sessionId: payment.stripe_checkout_session_id })) === "paid") {
         return { error: "Tu compra anterior ya está pagada. Mírala en «Mis pedidos» antes de comprar otra vez." };
       }
     }
@@ -52,7 +52,7 @@ export async function startOrderPayment(raw: z.input<typeof input>): Promise<Sta
 
     return await openCheckout(
       user,
-      { id: payment_id, returnTo: "/tienda/pedidos" },
+      { table: "payments", id: payment_id, returnTo: "/tienda/pedidos" },
       {
         line_items: lines.data.map((line) => ({
           quantity: line.quantity,

@@ -1,5 +1,7 @@
+import type { PaymentOption } from "@/features/pagos/targets";
+
 type Row = { id: string; title: string; summary: string; position: number; published: boolean };
-type Priced = { price_cents: number | null; currency: string };
+type Priced = { price_cents: number | null; monthly_price_cents: number | null; currency: string };
 
 export type CourseRow = Row &
   Priced & {
@@ -8,7 +10,7 @@ export type CourseRow = Row &
   };
 
 export type Lesson = { id: string; title: string; summary: string; done: boolean; open: boolean };
-type Part = { id: string; title: string; summary: string; priceCents: number | null; currency: string };
+type Part = { id: string; title: string; summary: string; priceCents: number | null; monthlyPriceCents: number | null; currency: string };
 export type Module = Part & { open: boolean; lessons: Lesson[] };
 export type Level = Part & {
   modules: Module[];
@@ -19,22 +21,13 @@ export type Level = Part & {
 };
 export type Course = Part & { slug: string; levels: Level[]; open: boolean };
 
-/** Lo que se puede pagar para abrir un contenido. */
-export type PaymentOption = {
-  kind: "course" | "level" | "module";
-  id: string;
-  title: string;
-  priceCents: number | null;
-  currency: string;
-};
-
 // Administración también recibe lo no publicado; aquí se ve como lo ve una alumna.
 function visible<T extends Row>(rows: T[]) {
   return rows.filter((row) => row.published).sort((a, b) => a.position - b.position);
 }
 
 function part(row: Row & Priced): Part {
-  return { id: row.id, title: row.title, summary: row.summary, priceCents: row.price_cents, currency: row.currency };
+  return { id: row.id, title: row.title, summary: row.summary, priceCents: row.price_cents, monthlyPriceCents: row.monthly_price_cents, currency: row.currency };
 }
 
 /** Une el temario con las clases hechas y los módulos abiertos. */
@@ -76,7 +69,8 @@ export function percent(level: Level) {
 
 /** De lo más pequeño a lo más completo. Sin nivel ni módulo, ofrece el curso y cada nivel cerrado. */
 export function paymentOptions(course: Course, level?: Level, mod?: Module): PaymentOption[] {
-  const option = (kind: PaymentOption["kind"], { id, title, priceCents, currency }: Part) => ({ kind, id, title, priceCents, currency });
+  const option = (kind: PaymentOption["kind"], { id, title, priceCents, monthlyPriceCents, currency }: Part) =>
+    ({ kind, id, title, priceCents, monthlyPriceCents, currency });
   const levels = level ? [level] : course.levels.filter((l) => l.modules.some((m) => !m.open));
   return [...(mod ? [option("module", mod)] : []), ...levels.map((l) => option("level", l)), option("course", course)];
 }

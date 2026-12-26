@@ -12,9 +12,9 @@ export async function getCourses(userId: string, slug?: string): Promise<Course[
   let query = supabase
     .from("courses")
     .select(
-      `id, slug, title, summary, position, published, price_cents, currency,
-       levels(id, title, summary, position, published, price_cents, currency,
-         modules(id, title, summary, position, published, price_cents, currency,
+      `id, slug, title, summary, position, published, price_cents, monthly_price_cents, currency,
+       levels(id, title, summary, position, published, price_cents, monthly_price_cents, currency,
+         modules(id, title, summary, position, published, price_cents, monthly_price_cents, currency,
            lessons(id, title, summary, position, published)))`,
     )
     .eq("published", true)

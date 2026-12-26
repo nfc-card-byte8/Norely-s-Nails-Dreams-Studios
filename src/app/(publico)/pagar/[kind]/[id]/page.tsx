@@ -31,7 +31,7 @@ export default async function PayPage({ params, searchParams }: PageProps<"/paga
         <ButtonLink href={returnTo}>Ir a las clases</ButtonLink>
       ) : (
         <CoursePayment
-          options={[{ kind, id, title: target.title, priceCents: target.priceCents, currency: target.currency }]}
+          options={[target]}
           returnTo={returnTo}
         />
       )}
