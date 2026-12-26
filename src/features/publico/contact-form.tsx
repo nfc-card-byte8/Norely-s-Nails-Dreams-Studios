@@ -25,7 +25,7 @@ export function ContactForm({ courses, course }: { courses: { slug: string; titl
         <div>
           <label htmlFor="course" className="mb-1.5 block font-semibold">Curso que te interesa</label>
           {/* La clave lo vuelve a crear tras un error: React no reaplica defaultValue en un select. */}
-          <select key={values?.course} id="course" name="course" defaultValue={values?.course ?? course} className={`${CONTROL} min-h-11 border-tinta-suave`}>
+          <select key={values?.course} id="course" name="course" defaultValue={values?.course ?? course} className={`${CONTROL} min-h-11 border-campo`}>
             <option value="">Todavía no lo sé</option>
             {courses.map(({ slug, title }) => (
               <option key={slug} value={slug}>{title}</option>
@@ -43,7 +43,7 @@ export function ContactForm({ courses, course }: { courses: { slug: string; titl
           defaultValue={values?.message}
           aria-invalid={messageError ? true : undefined}
           aria-describedby={messageError ? "message-nota" : undefined}
-          className={`${CONTROL} ${messageError ? "border-lacre" : "border-tinta-suave"}`}
+          className={`${CONTROL} ${messageError ? "border-lacre" : "border-campo"}`}
         />
         {messageError && <p id="message-nota" className="mt-1.5 text-sm text-lacre">{messageError}</p>}
       </div>

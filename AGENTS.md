@@ -56,6 +56,7 @@ hace falta, en un cambio pequeño. El menú de cada área está en su `nav.ts`.
 
 ## Diseño
 
-Hueso, oro y negro (variables en `src/app/globals.css`). El rojo `lacre` es solo para errores y borrados. Sobre hueso,
+Elegante, minimalista y femenino: fondo hueso, mucho aire, trazos finos dorados y negro solo para texto, botones y pie
+(variables en `src/app/globals.css`). El rojo `lacre` es solo para errores y borrados. Sobre hueso,
 el texto dorado usa `oro-hondo`. `Nail` es la firma visual: una uña que se esmalta para mostrar avance. Botones, campos,
 avisos y estados vacíos están en `src/components/ui.tsx`.

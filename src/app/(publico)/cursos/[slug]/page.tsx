@@ -22,13 +22,13 @@ export default async function CoursePage({ params }: PageProps<"/cursos/[slug]">
   const { levels, slug } = course;
   return (
     <>
-      <section className="sobre-negro bg-negro text-hueso">
+      <section className="bg-hueso-claro">
         <div className={`mx-auto grid max-w-6xl items-center gap-10 px-5 pt-10 pb-14 md:pt-14 md:pb-20 ${course.cover_path ? "md:grid-cols-[1.2fr_1fr]" : ""}`}>
           <div>
-            <h1 className="max-w-3xl text-titular-l text-oro-claro">{course.title}</h1>
-            {course.summary && <p className="mt-6 max-w-xl text-lg">{course.summary}</p>}
+            <h1 className="max-w-3xl text-titular-l">{course.title}</h1>
+            {course.summary && <p className="mt-6 max-w-xl text-lg text-tinta-suave">{course.summary}</p>}
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <EnrollLink kind="course" id={course.id} slug={slug} priceCents={course.price_cents} variant="oro" />
+              <EnrollLink kind="course" id={course.id} slug={slug} priceCents={course.price_cents} />
               <p>
                 Curso completo: <strong>{formatPrice(course.price_cents, course.currency).toLowerCase()}</strong>
               </p>
@@ -42,7 +42,7 @@ export default async function CoursePage({ params }: PageProps<"/cursos/[slug]">
               height={720}
               sizes="(min-width: 768px) 30rem, 100vw"
               loading="eager"
-              className="aspect-4/3 w-full rounded-md object-cover"
+              className="aspect-4/3 w-full object-cover"
             />
           )}
         </div>
@@ -56,7 +56,7 @@ export default async function CoursePage({ params }: PageProps<"/cursos/[slug]">
         ) : (
           <ol className="mt-8 divide-y divide-hueso-hondo border-y border-hueso-hondo">
             {levels.map((level, i) => (
-              <li key={level.id} className="grid grid-cols-[2.5rem_1fr] gap-x-5 py-10 sm:grid-cols-[4rem_1fr] sm:gap-x-8">
+              <li key={level.id} className="grid grid-cols-[1.75rem_1fr] gap-x-5 py-12 sm:grid-cols-[2.25rem_1fr] sm:gap-x-10">
                 <Nail value={((i + 1) / levels.length) * 100} className="w-full" />
                 <div>
                   <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4">

@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Nail } from "@/components/nail";
 import { formatPrice } from "@/lib/format";
 import { mediaUrl, type listCourses } from "./courses";
+import { Fingertip } from "./hand";
 
 export function CourseList({ courses, heading: Heading = "h2" }: {
   courses: Awaited<ReturnType<typeof listCourses>>;
@@ -19,12 +19,12 @@ export function CourseList({ courses, heading: Heading = "h2" }: {
               width={448}
               height={336}
               sizes="(min-width: 768px) 14rem, 100vw"
-              className="aspect-4/3 w-full rounded-md object-cover"
+              className="aspect-4/3 w-full object-cover"
             />
           ) : (
-            <div className="flex h-32 items-center justify-center gap-2 rounded-md bg-negro md:h-42">
+            <div className="flex h-32 items-center justify-center gap-5 bg-hueso-claro md:h-42">
               {[0, 50, 100].map((value) => (
-                <Nail key={value} value={value} className="h-20" />
+                <Fingertip key={value} value={value} className="h-24" />
               ))}
             </div>
           )}

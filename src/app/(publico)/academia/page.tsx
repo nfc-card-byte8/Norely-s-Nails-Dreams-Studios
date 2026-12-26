@@ -17,10 +17,10 @@ const STRUCTURE = [
 export default function AcademyPage() {
   return (
     <>
-      <section className="sobre-negro bg-negro text-hueso">
-        <div className="mx-auto max-w-6xl px-5 pt-10 pb-16 md:pt-16 md:pb-20">
-          <h1 className="max-w-3xl text-titular-l text-oro-claro">Una academia para vivir de tus manos</h1>
-          <p className="mt-6 max-w-xl text-lg">
+      <section className="bg-hueso-claro">
+        <div className="mx-auto max-w-2xl px-5 py-16 text-center md:py-24">
+          <h1 className="text-titular-l">La academia</h1>
+          <p className="mt-6 text-lg text-tinta-suave">
             Norely&apos;s Nails Dreams Studios forma a profesionales del cuidado personal. Nuestro centro es la manicura
             y la pedicura, desde cero hasta nivel profesional.
           </p>
@@ -35,7 +35,7 @@ export default function AcademyPage() {
         {/* Cada pieza está dentro de la anterior, y el dibujo lo dice. */}
         <dl className="mt-10 max-w-3xl">
           {STRUCTURE.map(({ term, text }, i) => (
-            <div key={term} className="border-l-2 border-oro py-4 pl-5" style={{ marginLeft: `${i * 6}%` }}>
+            <div key={term} className="border-l border-oro py-4 pl-5" style={{ marginLeft: `${i * 6}%` }}>
               <dt className="font-titular text-titular-s">{term}</dt>
               <dd className="mt-1 text-tinta-suave">{text}</dd>
             </div>
