@@ -6,6 +6,8 @@ const bellefair = Bellefair({ weight: "400", subsets: ["latin"], variable: "--fo
 const albert = Albert_Sans({ subsets: ["latin"], variable: "--font-albert" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  openGraph: { siteName: "Norely's Nails Dreams Studios", locale: "es_ES", type: "website" },
   title: {
     default: "Norely's Nails Dreams Studios",
     template: "%s | Norely's Nails Dreams Studios",

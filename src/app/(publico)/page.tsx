@@ -1,5 +1,7 @@
 import { Nail } from "@/components/nail";
 import { ButtonLink } from "@/components/ui";
+import { CourseList } from "@/features/publico/course-list";
+import { listCourses } from "@/features/publico/courses";
 
 const FAN = [0, 25, 50, 75, 100];
 
@@ -9,7 +11,8 @@ const STEPS = [
   { title: "Recibe tu certificado", text: "Con las prácticas aprobadas, la academia emite tu certificado." },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const courses = await listCourses();
   return (
     <>
       <section className="sobre-negro overflow-hidden bg-negro text-hueso">
@@ -54,6 +57,29 @@ export default function HomePage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      {courses.length > 0 && (
+        <section className="mx-auto max-w-6xl px-5 pb-16 sm:pb-24">
+          <h2 className="mb-8 text-titular-m">Elige por dónde empezar</h2>
+          <CourseList courses={courses.slice(0, 3)} heading="h3" />
+          {courses.length > 3 && <ButtonLink href="/cursos" variant="linea" className="mt-8">Ver todos los cursos</ButtonLink>}
+        </section>
+      )}
+
+      <section className="bg-hueso-claro">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-12 gap-y-6 px-5 py-14 sm:py-16">
+          <div>
+            <h2 className="text-titular-m">Precios a consultar</h2>
+            <p className="mt-3 max-w-prose text-lg text-tinta-suave">
+              Puedes apuntarte a un curso, a un nivel o a un módulo suelto. Dinos qué quieres aprender y te informamos.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <ButtonLink href="/contacto">Consultar precios</ButtonLink>
+            <ButtonLink href="/academia" variant="linea">Conocer la academia</ButtonLink>
+          </div>
+        </div>
       </section>
     </>
   );

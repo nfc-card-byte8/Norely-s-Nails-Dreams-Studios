@@ -37,7 +37,8 @@ hace falta, en un cambio pequeño. El menú de cada área está en su `nav.ts`.
 - Empieza cada página, acción de servidor y ruta privada con `requireUser`, `requireRole` o `requireSupport`
   (`src/lib/auth/session.ts`). El control del layout no basta.
 - La base de datos vuelve a comprobarlo todo con RLS. Usa `createClient` de `src/lib/supabase/server.ts`.
-- `createAdminClient` se salta los permisos. Solo para el webhook de Stripe o después de comprobar el rol.
+- `createAdminClient` se salta los permisos. Solo para el webhook de Stripe, el formulario de contacto
+  (no hay sesión) o después de comprobar el rol.
 - «Estar al día» es tener una fila vigente en `access_grants`. Pagos la crea o amplía `expires_at`; una devolución
   rellena `revoked_at`. `can_access_lesson` y `can_access_module` responden por la persona conectada.
 - El nivel se completa con todas sus clases en `lesson_progress`. Solo entonces se admiten entregas, y solo con todas

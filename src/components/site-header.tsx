@@ -21,9 +21,13 @@ export async function SiteHeader() {
             <span className="mt-1 block font-sans text-xs text-hueso">Nails Dreams Studios</span>
           </span>
         </Link>
-        <nav aria-label="Principal" className="flex flex-wrap items-center gap-x-5">
+        <nav aria-label="Principal" className="order-last flex w-full flex-wrap items-center justify-between gap-x-5 sm:justify-start md:order-none md:ml-auto md:w-auto">
+          <Link href="/academia" className={LINK}>Academia</Link>
           <Link href="/cursos" className={LINK}>Cursos</Link>
           <Link href="/tienda" className={LINK}>Tienda</Link>
+          <Link href="/contacto" className={LINK}>Contacto</Link>
+        </nav>
+        <nav aria-label="Tu cuenta" className="flex items-center gap-x-5">
           {user ? (
             <>
               <Link href={areaHome[user.role]} className={LINK}>Mi área</Link>
