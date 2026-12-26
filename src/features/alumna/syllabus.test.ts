@@ -33,6 +33,16 @@ describe("buildCourse", () => {
     expect(buildCourse(course, new Set(["c1", "c2", "c3"]), new Set()).levels[0].completed).toBe(true);
   });
 
+  it("conserva lo oculto que ya se pagó, sin contarlo para el nivel ni volver a venderlo", () => {
+    const built = buildCourse(course, new Set(), new Set(["oculto"]));
+    expect(built.levels[0].modules.map((m) => m.id)).toEqual(["oculto", "m1", "m2"]);
+    expect(built.levels[0].total).toBe(3);
+    expect(buildCourse(course, new Set(), new Set(["oculto"]), false).levels[0].modules.map((m) => m.id)).toEqual(["m1", "m2"]);
+    const hidden = buildCourse({ ...course, published: false }, new Set(), new Set(["m1"]));
+    expect(hidden.open).toBe(true);
+    expect(paymentOptions(hidden)).toEqual([]);
+  });
+
   it("no da por completado un nivel vacío", () => {
     const empty = buildCourse({ ...course, levels: [{ ...row("vacio"), modules: [] }] }, new Set(), new Set());
     expect(empty.levels[0].completed).toBe(false);

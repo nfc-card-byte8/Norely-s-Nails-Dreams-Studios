@@ -71,6 +71,12 @@ export function CoursePayment({ options, returnTo }: { options: PaymentOption[];
                   </li>
                 ))}
               </ul>
+              {options.some((option) => option.kind === "module") && (
+                <p className="mt-4 text-sm text-tinta-suave">
+                  Un módulo suelto abre solo sus clases. Para entregar las prácticas y optar al certificado hace falta el
+                  nivel completo.
+                </p>
+              )}
               {options.some((option) => option.monthlyPriceCents !== null) && (
                 <p className="mt-4 text-sm text-tinta-suave">
                   La cuota se cobra cada mes hasta que te des de baja. Puedes hacerlo cuando quieras en «Mis cuotas».

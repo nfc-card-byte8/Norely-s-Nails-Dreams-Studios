@@ -51,20 +51,6 @@ select is(tests.open(), true, 'el primer mes abre el contenido');
 select throws_ok($$delete from public.courses$$, '23001', null, 'no se borra un curso con cuotas en marcha');
 select throws_ok($$delete from auth.users where email = 'alumna@test.local'$$, '23001', null, 'ni la cuenta que las paga');
 
-select throws_ok($$update public.courses set published = false$$, '23001', null, 'ni se oculta');
-insert into public.courses (id, slug, title, published) values
-  ('10000000-0000-0000-0000-000000000002', 'otro', 'Otro', true);
-insert into public.levels (id, course_id, title, published) values
-  ('20000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000002', 'Otro nivel', true);
-insert into public.modules (id, level_id, title, published) values
-  ('30000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000002', 'Otro módulo', true);
-insert into public.subscriptions (user_id, customer_email, description, module_id, amount_cents, status) values
-  ('00000000-0000-0000-0000-000000000003', 'otra@test.local', 'Otro módulo', '30000000-0000-0000-0000-000000000002', 900, 'active');
-select throws_ok($$update public.courses set published = false where slug = 'otro'$$, '23001', null,
-  'no se oculta un curso si la cuota es de uno de sus módulos');
-update public.subscriptions set status = 'cancelled' where amount_cents = 900;
-select lives_ok($$update public.courses set published = false where slug = 'otro'$$, 'sin cuotas en marcha, sí');
-
 update public.access_grants set starts_at = now() - interval '2 months', expires_at = now() - interval '1 hour';
 select is(tests.open(), false, 'si no se paga el mes siguiente, se cierra');
 select public.settle_invoice('90000000-0000-0000-0000-000000000001', 'in_2', 'pi_2', 2500, now() + interval '1 month');

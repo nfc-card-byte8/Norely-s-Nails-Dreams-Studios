@@ -41,6 +41,8 @@ hace falta, en un cambio pequeño. El menú de cada área está en su `nav.ts`.
   (no hay sesión) o después de comprobar el rol.
 - «Estar al día» es tener una fila vigente en `access_grants`. Pagos la crea o amplía `expires_at`; una devolución
   rellena `revoked_at`. `can_access_lesson` y `can_access_module` responden por la persona conectada.
+- Un acceso vigente ignora `published` en lo comprado y en lo que lo contiene, no en lo que hay dentro. Lo que se
+  vende y se enseña en la web pública filtra siempre por `published`.
 - El nivel se completa con todas sus clases en `lesson_progress`. Solo entonces se admiten entregas, y solo con todas
   las prácticas aprobadas se admite un certificado. `level_status` devuelve ambas cosas.
 

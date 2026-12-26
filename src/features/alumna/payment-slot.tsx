@@ -19,7 +19,7 @@ export function PaymentSlot({ options, returnTo }: Props) {
       <h2 id="pago" className="text-titular-s">Este contenido se abre con el pago al día</h2>
       <p className="mt-3 text-tinta-suave">Si ya has pagado y no ves tus clases, avisa a la academia.</p>
       <div className="mt-6 flex flex-wrap gap-3">
-        <CoursePayment options={options} returnTo={returnTo} />
+        {options.length > 0 && <CoursePayment options={options} returnTo={returnTo} />}
         <ButtonLink href="/alumna" variant="linea">Volver a mis cursos</ButtonLink>
       </div>
     </section>
