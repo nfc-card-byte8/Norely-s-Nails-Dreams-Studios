@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import fontkit from "@pdf-lib/fontkit";
-import { PDFDocument, rgb, type PDFFont } from "pdf-lib";
+import fontkit from "@cantoo/fontkit";
+import { PDFDocument, rgb, type PDFFont } from "@cantoo/pdf-lib";
 import { formatDate } from "../parse";
 
 // next.config.ts incluye esta carpeta en lo que se publica.
