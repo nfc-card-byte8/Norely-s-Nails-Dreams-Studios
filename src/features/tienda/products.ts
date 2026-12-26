@@ -1,4 +1,5 @@
 import "server-only";
+import { mediaUrl } from "@/features/publico/courses";
 import { supabaseEnv } from "@/lib/env";
 import { createClient } from "@/lib/supabase/server";
 
@@ -29,6 +30,6 @@ export async function getProducts(slug?: string): Promise<Product[]> {
   return data.map(({ image_path, price_cents, ...product }) => ({
     ...product,
     priceCents: price_cents,
-    imageUrl: image_path && supabase.storage.from("public-media").getPublicUrl(image_path).data.publicUrl,
+    imageUrl: image_path && mediaUrl(image_path),
   }));
 }

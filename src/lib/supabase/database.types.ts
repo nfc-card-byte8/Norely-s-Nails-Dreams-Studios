@@ -87,6 +87,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"contact_requests": {
+                  Row: {
+                    "course_id": string | null,"created_at": string,"email": string,"handled_at": string | null,"id": string,"message": string,"name": string,"phone": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "course_id"?: string | null,"created_at"?: string,"email": string,"handled_at"?: string | null,"id"?: string,"message": string,"name": string,"phone"?: string | null
+                  }
+                  Update: {
+                    "course_id"?: string | null,"created_at"?: string,"email"?: string,"handled_at"?: string | null,"id"?: string,"message"?: string,"name"?: string,"phone"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "contact_requests_course_id_fkey"
+      columns: ["course_id"]
+isOneToOne: false
+      referencedRelation: "courses"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"courses": {
                   Row: {
                     "cover_path": string | null,"created_at": string,"currency": string,"description": string,"id": string,"position": number,"price_cents": number | null,"published": boolean,"slug": string,"summary": string,"title": string,"updated_at": string
@@ -462,6 +482,9 @@ isOneToOne: false
                            },
 "can_access_module":
 { Args: { "p_module": string }; Returns: boolean
+                           },
+"create_contact_request":
+{ Args: { "p_course"?: string,"p_email": string,"p_message": string,"p_name": string,"p_phone"?: string }; Returns: boolean
                            },
 "create_order":
 { Args: { "p_items": Json,"p_user": string }; Returns: {

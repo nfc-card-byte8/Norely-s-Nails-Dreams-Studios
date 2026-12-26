@@ -26,7 +26,7 @@ Interfaz en español. Código en inglés; rutas y carpetas de área en español.
 | Cuenta | `src/app/(acceso)`, `src/app/auth` | `src/features/cuenta` | Cualquiera |
 | Alumnas | `src/app/alumna` | `src/features/alumna` | `client`, `admin` |
 | Administración | `src/app/admin` | `src/features/admin` | `admin` |
-| Pagos y tienda | `src/app/(publico)/tienda`, `src/app/api/webhooks` | `src/features/pagos`, `src/features/tienda` | Según la página |
+| Pagos y tienda | `src/app/(publico)/{tienda,pagar,pago}`, `src/app/api/webhooks` | `src/features/pagos`, `src/features/tienda` | Según la página |
 | Soporte | `src/app/soporte` | `src/features/soporte` | `support` o `admin`, y además la clave |
 
 Trabaja dentro de tu área. `src/components`, `src/lib` y las migraciones ya aplicadas son comunes: cámbialas solo si
@@ -37,7 +37,8 @@ hace falta, en un cambio pequeño. El menú de cada área está en su `nav.ts`.
 - Empieza cada página, acción de servidor y ruta privada con `requireUser`, `requireRole` o `requireSupport`
   (`src/lib/auth/session.ts`). El control del layout no basta.
 - La base de datos vuelve a comprobarlo todo con RLS. Usa `createClient` de `src/lib/supabase/server.ts`.
-- `createAdminClient` se salta los permisos. Solo para el webhook de Stripe o después de comprobar el rol.
+- `createAdminClient` se salta los permisos. Solo para el webhook de Stripe, el formulario de contacto
+  (no hay sesión) o después de comprobar el rol.
 - «Estar al día» es tener una fila vigente en `access_grants`. Pagos la crea o amplía `expires_at`; una devolución
   rellena `revoked_at`. `can_access_lesson` y `can_access_module` responden por la persona conectada.
 - El nivel se completa con todas sus clases en `lesson_progress`. Solo entonces se admiten entregas, y solo con todas
@@ -53,8 +54,17 @@ hace falta, en un cambio pequeño. El menú de cada área está en su `nav.ts`.
   enlaces firmados de corta duración. En el plan gratuito cada archivo admite 50 MB; un vídeo mayor va como
   `source = 'external'`.
 
+## Pagos
+
+- Para cobrar contenido, enlaza a `/pagar/{course|level|module}/{id}?volver=/ruta` o usa `CoursePayment`.
+- El importe sale siempre de la base de datos. Un pago nace `pending` y solo lo cambian `settle_payment`,
+  `fail_payment` y `refund_payment`, que se pueden repetir sin efecto. Las llaman el webhook y `/pago/resultado`.
+- `create_order` descuenta `products.stock` al empezar la compra; si no se paga, `fail_payment` lo devuelve.
+- `e2e/stripe.ts` simula Stripe. No comprueba el formulario real: eso se prueba con claves de prueba.
+
 ## Diseño
 
-Hueso, oro y negro (variables en `src/app/globals.css`). El rojo `lacre` es solo para errores y borrados. Sobre hueso,
+Elegante, minimalista y femenino: fondo hueso, mucho aire, trazos finos dorados y negro solo para texto, botones y pie
+(variables en `src/app/globals.css`). El rojo `lacre` es solo para errores y borrados. Sobre hueso,
 el texto dorado usa `oro-hondo`. `Nail` es la firma visual: una uña que se esmalta para mostrar avance. Botones, campos,
 avisos y estados vacíos están en `src/components/ui.tsx`.

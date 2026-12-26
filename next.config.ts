@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+
 const nextConfig: NextConfig = {
+  images: {
+    remotePatterns: supabaseUrl ? [new URL("/storage/v1/object/public/public-media/**", supabaseUrl)] : [],
+    // Next.js no optimiza imágenes de direcciones locales. Solo hace falta con Supabase en local.
+    dangerouslyAllowLocalIP: supabaseUrl?.startsWith("http://127.0.0.1:"),
+  },
   turbopack: {
     rules: {
       "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },

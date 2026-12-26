@@ -22,7 +22,7 @@ export default async function ProductPage({ params }: PageProps<"/tienda/[slug]"
   const product = await getProduct((await params).slug);
   return (
     <div className="grid gap-8 md:grid-cols-2 md:gap-14">
-      <ProductImage url={product.imageUrl} />
+      <ProductImage url={product.imageUrl} sizes="(min-width: 48rem) 34rem, 100vw" />
       <div>
         <PageHeader title={product.name}>{formatPrice(product.priceCents, product.currency)}</PageHeader>
         <AddToCart product={product} />

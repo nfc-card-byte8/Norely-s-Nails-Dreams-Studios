@@ -12,7 +12,7 @@ import { ProductImage } from "./product-image";
 import type { Product } from "./products";
 import { setQuantity, useCart } from "./use-cart";
 
-const STEP = "inline-flex size-11 items-center justify-center rounded-md border border-tinta-suave text-xl disabled:opacity-40";
+const STEP = "inline-flex size-11 items-center justify-center rounded-full border border-campo text-xl disabled:opacity-40";
 
 export function CartView({ products, signedIn }: { products: Product[]; signedIn: boolean }) {
   const cart = useCart();
@@ -51,7 +51,7 @@ export function CartView({ products, signedIn }: { products: Product[]; signedIn
       <ul className="divide-y divide-hueso-hondo border-y border-hueso-hondo">
         {lines.map(({ product, quantity, price }) => (
           <li key={product.id} className="grid grid-cols-[5rem_1fr] gap-x-5 gap-y-3 py-5 sm:grid-cols-[6rem_1fr_auto]">
-            <ProductImage url={product.imageUrl} />
+            <ProductImage url={product.imageUrl} sizes="6rem" />
             <div>
               <h2 className="text-titular-s">
                 <Link href={`/tienda/${product.slug}`} className="hover:underline underline-offset-4">{product.name}</Link>
@@ -82,7 +82,7 @@ export function CartView({ products, signedIn }: { products: Product[]; signedIn
         ))}
       </ul>
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-        <p className="text-titular-s font-titular">Total: {formatPrice(total, lines[0].product.currency)}</p>
+        <p className="text-xl font-semibold">Total: {formatPrice(total, lines[0].product.currency)}</p>
         {signedIn ? (
           <Button type="button" disabled={short} onClick={pay}>Pagar</Button>
         ) : (

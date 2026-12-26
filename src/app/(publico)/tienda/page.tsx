@@ -20,7 +20,7 @@ export default async function ShopPage() {
           {products.map((product) => (
             <li key={product.id} className="flex flex-col">
               <Link href={`/tienda/${product.slug}`} className="group">
-                <ProductImage url={product.imageUrl} />
+                <ProductImage url={product.imageUrl} sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 100vw" />
                 <h2 className="mt-4 text-titular-s underline-offset-4 group-hover:underline">{product.name}</h2>
               </Link>
               <p className="mt-1 mb-4 font-semibold">{formatPrice(product.priceCents, product.currency)}</p>
