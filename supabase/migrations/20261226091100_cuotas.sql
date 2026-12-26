@@ -73,6 +73,29 @@ create trigger protect_subscribed before delete on public.levels
 create trigger protect_subscribed before delete on public.modules
   for each row execute function private.protect_subscribed();
 
+-- Ocultarlo cierra el contenido igual que borrarlo, también si la cuota es de algo que contiene.
+create function private.protect_hidden() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if exists (
+    select 1 from public.subscriptions s
+    left join public.modules m on m.id = s.module_id
+    left join public.levels l on l.id = coalesce(s.level_id, m.level_id)
+    where s.status in ('active', 'past_due')
+      and old.id in (s.module_id, l.id, s.course_id, l.course_id)) then
+    raise exception 'Hay cuotas mensuales en marcha: cancélalas en Stripe antes de ocultarlo'
+      using errcode = 'restrict_violation';
+  end if;
+  return new;
+end $$;
+revoke execute on function private.protect_hidden() from public, anon, authenticated;
+create trigger protect_hidden before update of published on public.courses
+  for each row when (old.published and not new.published) execute function private.protect_hidden();
+create trigger protect_hidden before update of published on public.levels
+  for each row when (old.published and not new.published) execute function private.protect_hidden();
+create trigger protect_hidden before update of published on public.modules
+  for each row when (old.published and not new.published) execute function private.protect_hidden();
+
 -- Refleja el estado que tiene la cuota en Stripe.
 create function public.sync_subscription(p_subscription uuid, p_status public.subscription_status,
   p_stripe_subscription text, p_customer text, p_period_end timestamptz, p_cancel_at timestamptz)

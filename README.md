@@ -58,6 +58,7 @@ nivel o módulo puede tener un precio de pago único (`price_cents`, el acceso n
 En la configuración de facturación de Stripe conviene activar los correos de pago fallido y de tarjeta a punto de
 caducar, y que la cuota se cancele cuando se agoten los reintentos. Cambiar una cuota solo afecta a quien se apunte
 después. Las bajas se hacen desde «Mis cuotas»; administración puede cancelar desde Stripe.
+Un curso, nivel o módulo con cuotas en marcha no se puede borrar ni ocultar.
 
 Las devoluciones se hacen en el panel de Stripe. Una devolución completa retira el acceso o marca el pedido como
 devuelto; una parcial no cambia nada en la web. Devolver un mes no cancela la cuota: eso se hace aparte en Stripe.
