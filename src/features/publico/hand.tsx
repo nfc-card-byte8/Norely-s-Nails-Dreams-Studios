@@ -2,7 +2,7 @@ import { Nail } from "@/components/nail";
 
 const LINE = { fill: "none", stroke: "#b48d45", strokeWidth: 1.3, strokeLinecap: "round" } as const;
 
-/** Un dedo a línea, como el del logo. El origen es la esquina superior izquierda de la yema. */
+/** Un dedo a línea. El origen es la esquina superior izquierda de la yema. */
 function Finger({ width: w, value, delay }: { width: number; value: number; delay?: number }) {
   const nail = w * 0.62;
   const middle = w / 2;
