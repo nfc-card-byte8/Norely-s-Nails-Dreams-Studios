@@ -290,6 +290,10 @@
         "recovery": {
           "subject": "Crea una contraseña nueva",
           "content_path": "./supabase/templates/recovery.html"
+        },
+        "invite": {
+          "subject": "Tu cuenta en Norely's Nails Dreams Studios",
+          "content_path": "./supabase/templates/invite.html"
         }
       },
 
