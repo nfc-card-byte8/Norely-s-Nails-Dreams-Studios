@@ -20,9 +20,14 @@ export function SiteFooter() {
           height={120}
           className="-rotate-6"
         />
-        <p className="mt-7 font-titular text-titular-s">Norely&apos;s Nails Dreams Studios</p>
-        <p className="mt-1 text-hueso-hondo">Academia de formación en manicura y pedicura</p>
-        <nav aria-label="Pie de página" className="mt-6 flex flex-wrap justify-center gap-x-7">
+        <Image
+          src="/marca/rotulo.webp"
+          alt="Norely's Nails Dreams Studios. Academia profesional, formación de élite"
+          width={293}
+          height={134}
+          className="mt-8"
+        />
+        <nav aria-label="Pie de página" className="mt-8 flex flex-wrap justify-center gap-x-7">
           {LINKS.map(({ href, label }) => (
             <Link key={href} href={href} className="py-2 underline-offset-8 decoration-oro hover:underline">{label}</Link>
           ))}
