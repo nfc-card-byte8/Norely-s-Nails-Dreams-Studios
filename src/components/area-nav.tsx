@@ -19,7 +19,7 @@ export function AreaNav({ name, items }: { name: string; items: NavItem[] }) {
             <Link
               href={item.href}
               aria-current={item === current ? "page" : undefined}
-              className="inline-flex min-h-12 items-center whitespace-nowrap border-b-2 border-transparent aria-[current]:border-oro-hondo aria-[current]:font-semibold"
+              className="inline-flex min-h-12 items-center whitespace-nowrap border-b border-transparent aria-[current]:border-oro-hondo aria-[current]:font-semibold"
             >
               {item.label}
             </Link>

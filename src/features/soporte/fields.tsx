@@ -16,7 +16,7 @@ export function Area({
         name={name}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${name}-nota` : undefined}
-        className={`${CONTROL} ${error ? "border-lacre" : "border-tinta-suave"}`}
+        className={`${CONTROL} ${error ? "border-lacre" : "border-campo"}`}
         {...props}
       />
       {error && <p id={`${name}-nota`} className="mt-1.5 text-sm text-lacre">{error}</p>}
@@ -34,7 +34,7 @@ export function Select({
   return (
     <div>
       <label htmlFor={name} className="mb-1.5 block font-semibold">{label}</label>
-      <select id={name} name={name} className={`${CONTROL} min-h-11 border-tinta-suave`} {...props}>
+      <select id={name} name={name} className={`${CONTROL} min-h-11 border-campo`} {...props}>
         {empty && <option value="">{empty}</option>}
         {Object.entries(options).map(([value, text]) => (
           <option key={value} value={value}>{text}</option>

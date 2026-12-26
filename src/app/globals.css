@@ -2,27 +2,32 @@
 
 @theme {
   --color-*: initial;
-  --color-hueso: #efe8d8;
-  --color-hueso-claro: #f9f6ee;
-  --color-hueso-hondo: #d9cfb8;
+  --color-hueso: #f8f4ec;
+  --color-hueso-claro: #fffdf9;
+  --color-hueso-hondo: #e7dfd1;
   --color-negro: #0a0a0a;
-  --color-tinta-suave: #57503f;
-  --color-oro: #d0a850;
-  --color-oro-claro: #ecd08a;
+  --color-tinta-suave: #675f52;
+  --color-oro: #c6a15b;
+  --color-oro-claro: #e6d2a6;
+  /* Borde de los campos: contraste superior a 3:1. */
+  --color-campo: #968a75;
   /* Oro para texto sobre hueso: contraste superior a 5:1. */
-  --color-oro-hondo: #76540f;
+  --color-oro-hondo: #7a5b1d;
   /* El rojo del sello. Reservado para errores y acciones que borran. */
   --color-lacre: #8c1a1e;
 
-  --font-titular: var(--font-bellefair), serif;
+  --font-titular: var(--font-italiana), serif;
   --font-sans: var(--font-albert), system-ui, sans-serif;
+
+  /* El énfasis es suave en toda la app: nunca pasa de 500. */
+  --font-weight-semibold: 500;
 
   --text-titular-s: 1.625rem;
   --text-titular-s--line-height: 1.15;
-  --text-titular-m: 2.25rem;
+  --text-titular-m: 2.5rem;
   --text-titular-m--line-height: 1.1;
-  --text-titular-l: clamp(2.75rem, 1.6rem + 4.6vw, 5.25rem);
-  --text-titular-l--line-height: 0.98;
+  --text-titular-l: clamp(3.25rem, 2rem + 4.8vw, 5.75rem);
+  --text-titular-l--line-height: 1.02;
 }
 
 @layer base {

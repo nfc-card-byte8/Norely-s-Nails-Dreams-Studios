@@ -2,15 +2,15 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
 const BUTTON =
-  "inline-flex min-h-11 items-center justify-center rounded-md px-5 py-2.5 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex min-h-11 items-center justify-center rounded-full px-7 py-2.5 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60";
 
 const VARIANTS = {
   /** Acción principal sobre hueso. */
-  negro: "bg-negro text-oro-claro hover:bg-[#2a261d]",
+  negro: "bg-negro text-hueso-claro hover:bg-[#2a261d]",
   /** Acción principal sobre negro. */
   oro: "bg-oro text-negro hover:bg-oro-claro",
   /** Acción secundaria; hereda el color del fondo en que está. */
-  linea: "border border-current hover:bg-oro/15",
+  linea: "border border-oro hover:bg-oro/15",
   /** Acción que borra. */
   lacre: "bg-lacre text-hueso-claro hover:bg-[#6f1216]",
 };
@@ -43,7 +43,7 @@ export function Field({
         name={name}
         aria-invalid={error ? true : undefined}
         aria-describedby={note ? `${name}-nota` : undefined}
-        className={`min-h-11 w-full rounded-md border bg-hueso-claro px-3 py-2 ${error ? "border-lacre" : "border-tinta-suave"}`}
+        className={`min-h-11 w-full rounded-md border bg-hueso-claro px-3 py-2 ${error ? "border-lacre" : "border-campo"}`}
         {...props}
       />
       {note && (
@@ -77,7 +77,7 @@ export function PageHeader({ title, children }: { title: string; children?: Reac
 
 export function EmptyState({ title, children, action }: { title: string; children: ReactNode; action?: ReactNode }) {
   return (
-    <div className="max-w-xl border-l-2 border-oro py-2 pl-6">
+    <div className="max-w-xl border-l border-oro py-2 pl-6">
       <h2 className="text-titular-s">{title}</h2>
       <p className="mt-2 text-tinta-suave">{children}</p>
       {action && <div className="mt-5">{action}</div>}

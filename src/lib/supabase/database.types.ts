@@ -101,6 +101,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"contact_requests": {
+                  Row: {
+                    "course_id": string | null,"created_at": string,"email": string,"handled_at": string | null,"id": string,"message": string,"name": string,"phone": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "course_id"?: string | null,"created_at"?: string,"email": string,"handled_at"?: string | null,"id"?: string,"message": string,"name": string,"phone"?: string | null
+                  }
+                  Update: {
+                    "course_id"?: string | null,"created_at"?: string,"email"?: string,"handled_at"?: string | null,"id"?: string,"message"?: string,"name"?: string,"phone"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "contact_requests_course_id_fkey"
+      columns: ["course_id"]
+isOneToOne: false
+      referencedRelation: "courses"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"courses": {
                   Row: {
                     "cover_path": string | null,"created_at": string,"currency": string,"description": string,"id": string,"position": number,"price_cents": number | null,"published": boolean,"slug": string,"summary": string,"title": string,"updated_at": string
@@ -517,11 +537,17 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "can_access_lesson":
+            "accessible_modules":
+{ Args: Record<PropertyKey, never>; Returns: string[]
+                           },
+"can_access_lesson":
 { Args: { "p_lesson": string }; Returns: boolean
                            },
 "can_access_module":
 { Args: { "p_module": string }; Returns: boolean
+                           },
+"create_contact_request":
+{ Args: { "p_course"?: string,"p_email": string,"p_message": string,"p_name": string,"p_phone"?: string }; Returns: boolean
                            },
 "level_status":
 { Args: { "p_level": string,"p_user"?: string }; Returns: {
@@ -536,6 +562,9 @@ isOneToOne: false
                            },
 "set_user_role":
 { Args: { "p_role": Database["public"]['Enums']["user_role"],"p_user": string }; Returns: undefined
+                           },
+"submit_practice":
+{ Args: { "p_note": string,"p_paths": (string)[],"p_practice": string }; Returns: string
                            },
 "support_unlocked":
 { Args: Record<PropertyKey, never>; Returns: boolean

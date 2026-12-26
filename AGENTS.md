@@ -38,7 +38,8 @@ hace falta, en un cambio pequeño. El menú de cada área está en su `nav.ts`.
 - Empieza cada página, acción de servidor y ruta privada con `requireUser`, `requireRole` o `requireSupport`
   (`src/lib/auth/session.ts`). El control del layout no basta.
 - La base de datos vuelve a comprobarlo todo con RLS. Usa `createClient` de `src/lib/supabase/server.ts`.
-- `createAdminClient` se salta los permisos. Solo para el webhook de Stripe o después de comprobar el rol.
+- `createAdminClient` se salta los permisos. Solo para el webhook de Stripe, el formulario de contacto
+  (no hay sesión) o después de comprobar el rol.
 - «Estar al día» es tener una fila vigente en `access_grants`. Pagos la crea o amplía `expires_at`; una devolución
   rellena `revoked_at`. `can_access_lesson` y `can_access_module` responden por la persona conectada.
 - El nivel se completa con todas sus clases en `lesson_progress`. Solo entonces se admiten entregas, y solo con todas
@@ -48,6 +49,17 @@ hace falta, en un cambio pequeño. El menú de cada área está en su `nav.ts`.
 
 - Lanza los errores que no esperas (`if (error) throw error`): `src/instrumentation.ts` los anota en Soporte > Errores.
 - No pongas datos personales en el mensaje. `redact` quita correos, claves e identificadores, pero no nombres.
+
+## Área de alumnas
+
+- `PaymentSlot` (`src/features/alumna/payment-slot.tsx`) sale cuando un contenido está cerrado. Es el punto donde va la
+  ventana de pago.
+- `accessible_modules` da los módulos abiertos de la persona conectada, y `submit_practice` entrega práctica y archivos
+  a la vez.
+- El texto de las clases, los enunciados y los comentarios se muestran como texto plano con sus saltos de línea.
+- Las guías se descargan por `/alumna/guias/[id]`, que protege el PDF contra cambios. Se guardan sin proteger.
+- Los vídeos externos de YouTube y Vimeo se ven dentro de la clase; un enlace a MP4 o WebM, en el reproductor; otro, en
+  una pestaña nueva.
 
 ## Base de datos
 
@@ -61,6 +73,7 @@ hace falta, en un cambio pequeño. El menú de cada área está en su `nav.ts`.
 
 ## Diseño
 
-Hueso, oro y negro (variables en `src/app/globals.css`). El rojo `lacre` es solo para errores y borrados. Sobre hueso,
+Elegante, minimalista y femenino: fondo hueso, mucho aire, trazos finos dorados y negro solo para texto, botones y pie
+(variables en `src/app/globals.css`). El rojo `lacre` es solo para errores y borrados. Sobre hueso,
 el texto dorado usa `oro-hondo`. `Nail` es la firma visual: una uña que se esmalta para mostrar avance. Botones, campos,
 avisos y estados vacíos están en `src/components/ui.tsx`.

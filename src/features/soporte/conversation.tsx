@@ -21,7 +21,7 @@ export function Conversation({
       {entries.map((entry) => (
         <li
           key={entry.id}
-          className={`border-l-2 pl-5 ${entry.internal ? "border-dashed border-tinta-suave" : entry.from_support ? "border-oro" : "border-hueso-hondo"}`}
+          className={`border-l pl-5 ${entry.internal ? "border-dashed border-tinta-suave" : entry.from_support ? "border-oro" : "border-hueso-hondo"}`}
         >
           <p className="text-sm text-tinta-suave">
             <strong className="text-negro">
