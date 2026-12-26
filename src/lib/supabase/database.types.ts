@@ -477,7 +477,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "can_access_lesson":
+            "accessible_modules":
+{ Args: Record<PropertyKey, never>; Returns: string[]
+                           },
+"can_access_lesson":
 { Args: { "p_lesson": string }; Returns: boolean
                            },
 "can_access_module":
@@ -496,6 +499,9 @@ isOneToOne: false
                            },
 "set_user_role":
 { Args: { "p_role": Database["public"]['Enums']["user_role"],"p_user": string }; Returns: undefined
+                           },
+"submit_practice":
+{ Args: { "p_note": string,"p_paths": (string)[],"p_practice": string }; Returns: string
                            },
 "support_unlocked":
 { Args: Record<PropertyKey, never>; Returns: boolean
