@@ -113,7 +113,7 @@ test("soporte necesita además la clave, y se bloquea tras 5 fallos", async ({ p
   await tryKey(page, "equivocada");
   await expect(page.getByText("Esa clave no es correcta.")).toBeVisible();
   await tryKey(page, process.env.SUPPORT_ACCESS_KEY!);
-  await expect(page.getByText("La sección está abierta en esta sesión.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Estado de la app" })).toBeVisible();
 
   const other = await (await browser.newContext()).newPage();
   await signIn(other, email);

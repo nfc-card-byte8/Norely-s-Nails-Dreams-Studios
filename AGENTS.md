@@ -28,6 +28,7 @@ Interfaz en español. Código en inglés; rutas y carpetas de área en español.
 | Administración | `src/app/admin` | `src/features/admin` | `admin` |
 | Pagos y tienda | `src/app/(publico)/tienda`, `src/app/api/webhooks` | `src/features/pagos`, `src/features/tienda` | Según la página |
 | Soporte | `src/app/soporte` | `src/features/soporte` | `support` o `admin`, y además la clave |
+| Ayuda | `src/app/ayuda` | `src/features/soporte` | Cualquier cuenta: avisa a soporte y ve sus respuestas |
 
 Trabaja dentro de tu área. `src/components`, `src/lib` y las migraciones ya aplicadas son comunes: cámbialas solo si
 hace falta, en un cambio pequeño. El menú de cada área está en su `nav.ts`.
@@ -42,6 +43,11 @@ hace falta, en un cambio pequeño. El menú de cada área está en su `nav.ts`.
   rellena `revoked_at`. `can_access_lesson` y `can_access_module` responden por la persona conectada.
 - El nivel se completa con todas sus clases en `lesson_progress`. Solo entonces se admiten entregas, y solo con todas
   las prácticas aprobadas se admite un certificado. `level_status` devuelve ambas cosas.
+
+## Errores
+
+- Lanza los errores que no esperas (`if (error) throw error`): `src/instrumentation.ts` los anota en Soporte > Errores.
+- No pongas datos personales en el mensaje. `redact` quita correos, claves e identificadores, pero no nombres.
 
 ## Base de datos
 

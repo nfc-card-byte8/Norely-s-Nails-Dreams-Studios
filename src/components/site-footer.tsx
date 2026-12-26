@@ -8,9 +8,10 @@ export function SiteFooter() {
         <div className="text-center sm:text-left">
           <p className="font-titular text-titular-s text-oro-claro">Norely&apos;s Nails Dreams Studios</p>
           <p className="mt-1">Academia de formación en manicura y pedicura</p>
-          <nav aria-label="Pie de página" className="mt-5 flex justify-center gap-6 sm:justify-start">
+          <nav aria-label="Pie de página" className="mt-5 flex flex-wrap justify-center gap-x-6 sm:justify-start">
             <Link href="/cursos" className="py-2 underline-offset-8 hover:underline">Cursos</Link>
             <Link href="/tienda" className="py-2 underline-offset-8 hover:underline">Tienda</Link>
+            <Link href="/ayuda" className="py-2 underline-offset-8 hover:underline">Ayuda</Link>
             <Link href="/soporte" className="py-2 underline-offset-8 hover:underline">Soporte técnico</Link>
           </nav>
         </div>
