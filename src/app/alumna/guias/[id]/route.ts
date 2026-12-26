@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { protectPdf } from "@/features/alumna/protect-pdf";
 import { requireRole } from "@/lib/auth/session";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
 function message(text: string, status: number) {
@@ -18,7 +19,8 @@ export async function GET(_: Request, { params }: RouteContext<"/alumna/guias/[i
   if (guide.error) throw guide.error;
   if (!guide.data) return message("Esta guía no está disponible. Comprueba que tu pago está al día.", 404);
 
-  const file = await supabase.storage.from("lesson-guides").download(guide.data.storage_path);
+  // El original no se puede leer con la sesión de la alumna: lo lee el servidor, una vez comprobado el acceso.
+  const file = await createAdminClient().storage.from("lesson-guides").download(guide.data.storage_path);
   if (file.error) return message("No se encuentra el archivo de esta guía. Avisa a la academia.", 404);
 
   let pdf;

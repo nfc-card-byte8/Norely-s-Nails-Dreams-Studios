@@ -23,7 +23,7 @@ Interfaz en español. Código en inglés; rutas y carpetas de área en español.
 | Área | Rutas | Código propio | Quién entra |
 | --- | --- | --- | --- |
 | Web pública | `src/app/(publico)` | `src/features/publico` | Cualquiera |
-| Cuenta | `src/app/(acceso)`, `src/app/auth` | `src/features/cuenta` | Cualquiera |
+| Cuenta | `src/app/(acceso)` | `src/features/cuenta` | Cualquiera |
 | Alumnas | `src/app/alumna` | `src/features/alumna` | `client`, `admin` |
 | Administración | `src/app/admin` | `src/features/admin` | `admin` |
 | Pagos y tienda | `src/app/(publico)/tienda`, `src/app/api/webhooks` | `src/features/pagos`, `src/features/tienda` | Según la página |

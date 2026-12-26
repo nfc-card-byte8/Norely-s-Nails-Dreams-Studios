@@ -487,7 +487,7 @@ isOneToOne: false
 { Args: { "p_module": string }; Returns: boolean
                            },
 "create_contact_request":
-{ Args: { "p_course"?: string,"p_email": string,"p_message": string,"p_name": string,"p_phone"?: string }; Returns: boolean
+{ Args: { "p_course"?: string,"p_email": string,"p_message": string,"p_name": string,"p_origin"?: string,"p_phone"?: string }; Returns: boolean
                            },
 "level_status":
 { Args: { "p_level": string,"p_user"?: string }; Returns: {

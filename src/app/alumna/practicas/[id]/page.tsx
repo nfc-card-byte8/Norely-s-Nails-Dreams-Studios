@@ -94,6 +94,8 @@ export default async function PracticePage({ params }: PageProps<"/alumna/practi
           <div className="space-y-5">
             <Notice>
               Podrás entregarla cuando completes el nivel{level && `. Llevas ${level.done} de ${level.total} clases`}.
+              {level?.modules.some((m) => !m.open) &&
+                " Te falta abrir algún módulo de este nivel: puedes hacerlo desde el temario."}
             </Notice>
             {course && <ButtonLink href={`/alumna/cursos/${course.slug}`}>Ver el temario</ButtonLink>}
           </div>
