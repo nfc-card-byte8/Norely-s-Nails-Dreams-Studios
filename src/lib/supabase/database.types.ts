@@ -1,3 +1,4 @@
+
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
 
 export type Database = {
@@ -462,16 +463,30 @@ isOneToOne: false
 "can_access_module":
 { Args: { "p_module": string }; Returns: boolean
                            },
+"create_order":
+{ Args: { "p_items": Json,"p_user": string }; Returns: {
+              "order_id": string,"payment_id": string
+            }[]
+                           },
+"fail_payment":
+{ Args: { "p_payment": string }; Returns: undefined
+                           },
 "level_status":
 { Args: { "p_level": string,"p_user"?: string }; Returns: {
               "approved": boolean,"completed": boolean
             }[]
+                           },
+"refund_payment":
+{ Args: { "p_intent": string }; Returns: undefined
                            },
 "register_support_attempt":
 { Args: { "p_ok": boolean,"p_session": string,"p_user": string }; Returns: string
                            },
 "set_user_role":
 { Args: { "p_role": Database["public"]['Enums']["user_role"],"p_user": string }; Returns: undefined
+                           },
+"settle_payment":
+{ Args: { "p_amount": number,"p_intent": string,"p_payment": string,"p_shipping"?: Json }; Returns: undefined
                            },
 "support_unlocked":
 { Args: Record<PropertyKey, never>; Returns: boolean

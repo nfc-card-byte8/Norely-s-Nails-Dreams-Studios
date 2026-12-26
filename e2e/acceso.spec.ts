@@ -1,31 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
-import { createClient } from "@supabase/supabase-js";
-import type { Database } from "../src/lib/supabase/database.types";
+import { createUser, PASSWORD, signIn, unique } from "./cuentas";
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-if (!/^http:\/\/(127\.0\.0\.1|localhost):/.test(url)) {
-  throw new Error("Estas pruebas crean cuentas: solo se ejecutan contra Supabase en local.");
-}
-const db = createClient<Database>(url, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
-const PASSWORD = "Una-clave-larga-7";
 const MAIL = "http://127.0.0.1:54324/api/v1";
-const unique = (name: string) => `${name}-${Date.now()}@test.local`;
-
-async function createUser(role: "client" | "admin" | "support") {
-  const email = unique(role);
-  const { data, error } = await db.auth.admin.createUser({ email, password: PASSWORD, email_confirm: true });
-  if (error) throw error;
-  const update = await db.from("profiles").update({ role }).eq("id", data.user.id);
-  if (update.error) throw update.error;
-  return email;
-}
-
-async function signIn(page: Page, email: string, password = PASSWORD) {
-  await page.goto("/entrar");
-  await page.getByLabel("Correo").fill(email);
-  await page.getByLabel("Contraseña").fill(password);
-  await page.getByRole("button", { name: "Entrar" }).click();
-}
 
 async function mailLink(email: string, text: string) {
   let link = "";
