@@ -26,7 +26,7 @@ export default async function CoursePage({ params }: PageProps<"/admin/cursos/[i
           <TextArea label="Resumen" name="summary" rows={2} defaultValue={course.summary} hint="Una o dos frases para la lista de cursos." />
           <TextArea label="Descripción" name="description" rows={7} defaultValue={course.description} />
           <PriceField value={course.price_cents} />
-          <PublishedField value={course.published} />
+          <PublishedField kind="course" id={id} value={course.published} />
         </ActionForm>
       </div>
       <Section title="Niveles">

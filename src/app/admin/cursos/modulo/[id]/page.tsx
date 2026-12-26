@@ -32,7 +32,7 @@ export default async function ModulePage({ params }: PageProps<"/admin/cursos/mo
           <TextField label="Título" name="title" defaultValue={mod.title} />
           <TextArea label="Resumen" name="summary" rows={2} defaultValue={mod.summary} />
           <PriceField value={mod.price_cents} />
-          <PublishedField value={mod.published} hiddenBy={hiddenBy(course, level)} />
+          <PublishedField kind="module" id={id} value={mod.published} hiddenBy={hiddenBy(course, level)} />
         </ActionForm>
       </div>
       <Section title="Clases">

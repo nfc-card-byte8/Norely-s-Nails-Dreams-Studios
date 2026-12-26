@@ -57,7 +57,7 @@ export default async function LessonPage({ params }: PageProps<"/admin/cursos/cl
           <TextField label="Título" name="title" defaultValue={lesson.title} />
           <TextArea label="Resumen" name="summary" rows={2} defaultValue={lesson.summary} hint="Se ve en el temario público, también sin haber pagado." />
           <TextArea label="Contenido de la clase" name="body" rows={10} defaultValue={lesson.lesson_contents?.body} hint="Solo lo ven las alumnas con acceso." />
-          <PublishedField value={lesson.published} hiddenBy={hiddenBy(course, level, mod)} />
+          <PublishedField kind="lesson" id={id} value={lesson.published} hiddenBy={hiddenBy(course, level, mod)} />
         </ActionForm>
       </div>
       <Section title="Vídeos">

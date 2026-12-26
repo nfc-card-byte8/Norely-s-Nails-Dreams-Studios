@@ -25,7 +25,7 @@ export default async function ProductPage({ params }: PageProps<"/admin/articulo
           <PriceField value={product.price_cents} />
           <input type="hidden" name="previous_stock" value={product.stock} />
           <TextField label="Unidades disponibles" name="stock" inputMode="numeric" defaultValue={product.stock} hint="Las compras las descuentan solas." />
-          <PublishedField value={product.published} />
+          <PublishedField kind="product" id={id} value={product.published} />
         </ActionForm>
       </div>
       <Section title="Foto">

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { cache, type ReactNode } from "react";
 import { requireSupabaseEnv } from "@/lib/env";
 import { ActionForm, CheckField, ConfirmButton, TextField } from "../form";
 import { adminClient, must } from "../server";
@@ -15,15 +15,18 @@ export function PriceField({ value }: { value: number | null }) {
   );
 }
 
-export function PublishedField({ value, hiddenBy }: { value: boolean; hiddenBy?: string }) {
-  return (
-    <CheckField
-      label="Publicado"
-      name="published"
-      defaultChecked={value}
-      hint={hiddenBy ? `Ahora no se ve aunque lo publiques: ${hiddenBy} está oculto.` : "Si lo desmarcas, deja de verse pero no se pierde nada."}
-    />
-  );
+/** Lo que se pierde al eliminar u ocultar; una sola consulta por página. */
+const getImpact = cache(async (kind: ContentKind, id: string) => {
+  const { db } = await adminClient();
+  return must(await db.rpc("content_impact", { p_kind: kind, p_id: id }))[0];
+});
+
+export async function PublishedField({ kind, id, value, hiddenBy }: { kind: ContentKind; id: string; value: boolean; hiddenBy?: string }) {
+  const { students } = await getImpact(kind, id);
+  const hint = hiddenBy ? `Ahora no se ve aunque lo publiques: ${hiddenBy} está oculto.`
+    : kind === "product" ? "Si lo desmarcas, deja de verse en la tienda. No se borra nada."
+    : `Si lo desmarcas, deja de verse para todo el mundo, también para quien ya ha pagado${students > 0 ? ` (${count(students, "alumna con acceso vigente", "alumnas con acceso vigente")})` : ""}. No se borra nada.`;
+  return <CheckField label="Publicado" name="published" defaultChecked={value} hint={hint} />;
 }
 
 /** El primer contenedor oculto, si lo hay: esconde todo lo que tiene dentro. */
@@ -94,8 +97,7 @@ function count(n: number, one: string, many: string) {
 
 /** Eliminar, avisando antes de lo que se pierde con ello. */
 export async function DeleteSection({ kind, id, title, parentPath }: { kind: ContentKind; id: string; title: string; parentPath: string }) {
-  const { db } = await adminClient();
-  const [impact] = must(await db.rpc("content_impact", { p_kind: kind, p_id: id }));
+  const impact = await getImpact(kind, id);
   const container = kind === "course" || kind === "level" || kind === "module";
   return (
     <div className="mt-14 border-t border-hueso-hondo pt-5">
@@ -113,7 +115,10 @@ export async function DeleteSection({ kind, id, title, parentPath }: { kind: Con
         {impact.submissions > 0 && (
           <p className="font-semibold text-lacre">Se borran {count(impact.submissions, "práctica entregada", "prácticas entregadas")}, con su valoración.</p>
         )}
-        <p>Si solo quieres retirarlo, desmarca «Publicado» y guarda.</p>
+        <p>
+          Si quieres poder recuperarlo, desmarca «Publicado» y guarda.
+          {impact.students > 0 && " Mientras esté oculto, las alumnas con acceso tampoco lo verán."}
+        </p>
       </ConfirmButton>
     </div>
   );

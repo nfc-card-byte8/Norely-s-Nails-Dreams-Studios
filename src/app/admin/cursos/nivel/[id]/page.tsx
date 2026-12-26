@@ -30,7 +30,7 @@ export default async function LevelPage({ params }: PageProps<"/admin/cursos/niv
           <TextField label="Título" name="title" defaultValue={level.title} />
           <TextArea label="Resumen" name="summary" rows={2} defaultValue={level.summary} />
           <PriceField value={level.price_cents} />
-          <PublishedField value={level.published} hiddenBy={hiddenBy(course)} />
+          <PublishedField kind="level" id={id} value={level.published} hiddenBy={hiddenBy(course)} />
         </ActionForm>
       </div>
       <Section title="Módulos">

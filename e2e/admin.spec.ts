@@ -242,6 +242,7 @@ test("una alumna no abre ninguna página del panel", async ({ page, browser }) =
   }
   await page.goto("/admin/cursos");
   await page.getByRole("link", { name: course }).click();
+  await expect(page.getByText("deja de verse para todo el mundo, también para quien ya ha pagado")).toBeVisible();
   await page.getByRole("button", { name: "Eliminar curso" }).click();
   await expect(page.getByRole("dialog")).toContainText("1 clase con sus vídeos y guías");
   await page.getByRole("dialog").getByRole("button", { name: "Eliminar" }).click();
