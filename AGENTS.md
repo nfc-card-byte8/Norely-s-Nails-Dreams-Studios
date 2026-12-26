@@ -43,6 +43,17 @@ hace falta, en un cambio pequeño. El menú de cada área está en su `nav.ts`.
 - El nivel se completa con todas sus clases en `lesson_progress`. Solo entonces se admiten entregas, y solo con todas
   las prácticas aprobadas se admite un certificado. `level_status` devuelve ambas cosas.
 
+## Área de alumnas
+
+- `PaymentSlot` (`src/features/alumna/payment-slot.tsx`) sale cuando un contenido está cerrado. Es el punto donde va la
+  ventana de pago.
+- `accessible_modules` da los módulos abiertos de la persona conectada, y `submit_practice` entrega práctica y archivos
+  a la vez.
+- El texto de las clases, los enunciados y los comentarios se muestran como texto plano con sus saltos de línea.
+- Las guías se descargan por `/alumna/guias/[id]`, que protege el PDF contra cambios. Se guardan sin proteger.
+- Los vídeos externos de YouTube y Vimeo se ven dentro de la clase; un enlace a MP4 o WebM, en el reproductor; otro, en
+  una pestaña nueva.
+
 ## Base de datos
 
 - Cada cambio es una migración nueva (`npx supabase migration new nombre`). Las tablas nuevas no se exponen solas:
