@@ -15,7 +15,7 @@ function LevelSection({ level }: { level: Level }) {
   return (
     <section aria-labelledby={level.id} className="grid gap-6 border-t border-hueso-hondo py-10 md:grid-cols-[14rem_1fr] md:gap-12">
       <div className="flex items-start gap-5 md:flex-col">
-        <Nail value={percent(level)} delay={0} className="h-28 w-14 shrink-0" />
+        <Nail value={percent(level)} delay={0} className="h-28 w-auto shrink-0" />
         <div>
           <h2 id={level.id} className="text-titular-s">{level.title}</h2>
           <p className="mt-1 text-tinta-suave">{level.done} de {level.total} clases</p>
@@ -37,7 +37,7 @@ function LevelSection({ level }: { level: Level }) {
               {mod.lessons.map((lesson) => (
                 <li key={lesson.id}>
                   <Link href={`/alumna/clases/${lesson.id}`} className="flex min-h-12 items-center gap-4 py-2 hover:underline">
-                    <Nail value={lesson.done ? 100 : 0} className="h-7 w-3.5 shrink-0" />
+                    <Nail value={lesson.done ? 100 : 0} className="h-7 w-auto shrink-0" />
                     <span className={lesson.open ? undefined : "text-tinta-suave"}>{lesson.title}</span>
                     {lesson.done && <span className="ml-auto shrink-0 text-sm text-tinta-suave">Hecha</span>}
                   </Link>

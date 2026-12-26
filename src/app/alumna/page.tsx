@@ -45,7 +45,7 @@ function CourseSummary({ course, grants, now }: { course: Course; grants: Grant[
       <ol className="mt-7 flex flex-wrap gap-x-10 gap-y-6">
         {course.levels.map((level, i) => (
           <li key={level.id} className="flex items-center gap-4">
-            <Nail value={percent(level)} delay={i * 120} className="h-20 w-10 shrink-0" />
+            <Nail value={percent(level)} delay={i * 120} className="h-20 w-auto shrink-0" />
             <div>
               <p className="font-semibold">{level.title}</p>
               <p className="text-tinta-suave">{level.done} de {level.total} clases</p>

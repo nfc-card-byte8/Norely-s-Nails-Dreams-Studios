@@ -28,7 +28,7 @@ async function Submission({ submission }: { submission: Practice["practice_submi
       </div>
       {submission.score !== null && <p className="mt-3 font-titular text-titular-m">{submission.score} de 100</p>}
       {submission.feedback && (
-        <div className="mt-3 border-l-2 border-oro pl-5">
+        <div className="mt-3 border-l border-oro pl-5">
           <p className="text-sm text-tinta-suave">Comentario de la academia</p>
           <p className="max-w-prose whitespace-pre-line">{submission.feedback}</p>
         </div>

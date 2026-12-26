@@ -34,13 +34,8 @@ export default async function CertificatesPage() {
                 <p className="text-tinta-suave">Emitido el {longDate(certificate.issued_at)}. Código {certificate.code}</p>
               </div>
               {certificate.storage_path ? (
-                // Es una descarga, no una página: con <Link> se pediría por adelantado.
-                <a
-                  href={`/alumna/certificados/${certificate.id}`}
-                  className="inline-flex min-h-11 items-center rounded-md bg-negro px-5 py-2.5 font-semibold text-oro-claro hover:bg-[#2a261d]"
-                >
-                  Descargar PDF
-                </a>
+                // Es una descarga, no una página: no se pide por adelantado.
+                <ButtonLink href={`/alumna/certificados/${certificate.id}`} prefetch={false}>Descargar PDF</ButtonLink>
               ) : (
                 <p className="text-tinta-suave">El PDF se está preparando</p>
               )}

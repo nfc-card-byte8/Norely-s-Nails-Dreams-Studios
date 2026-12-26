@@ -66,7 +66,7 @@ export function PracticeForm({ practiceId, userId }: { practiceId: string; userI
             if (event.target.files) add(event.target.files);
             event.target.value = "";
           }}
-          className="w-full rounded-md border border-tinta-suave bg-hueso-claro p-2 file:mr-4 file:min-h-10 file:rounded-md file:border-0 file:bg-negro file:px-4 file:font-semibold file:text-oro-claro"
+          className="w-full rounded-md border border-tinta-suave bg-hueso-claro p-2 file:mr-4 file:min-h-10 file:rounded-full file:border-0 file:bg-negro file:px-4 file:font-semibold file:text-oro-claro"
         />
         <p id="archivos-nota" className="mt-1.5 text-sm text-tinta-suave">
           Hasta {MAX_FILES} archivos de {MAX_MB} MB cada uno.

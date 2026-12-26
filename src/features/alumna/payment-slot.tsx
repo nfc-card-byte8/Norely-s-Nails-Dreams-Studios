@@ -18,13 +18,13 @@ type Props = {
  */
 export function PaymentSlot({ options, returnTo }: Props) {
   return (
-    <section aria-labelledby="pago" data-return-to={returnTo} className="sobre-negro max-w-2xl rounded-md bg-negro p-6 text-hueso-claro sm:p-8">
-      <h2 id="pago" className="text-titular-s text-oro-claro">Este contenido se abre con el pago al día</h2>
-      <ul className="mt-5 divide-y divide-hueso-claro/20 border-y border-hueso-claro/20">
+    <section aria-labelledby="pago" data-return-to={returnTo} className="max-w-2xl">
+      <h2 id="pago" className="text-titular-s">Este contenido se abre con el pago al día</h2>
+      <ul className="mt-5 divide-y divide-hueso-hondo border-y border-hueso-hondo">
         {options.map((option) => (
           <li key={option.id} className="flex items-baseline justify-between gap-6 py-3">
             <span>
-              <span className="block text-sm text-hueso-hondo">{KIND[option.kind]}</span>
+              <span className="block text-sm text-tinta-suave">{KIND[option.kind]}</span>
               {option.title}
             </span>
             <span className="whitespace-nowrap font-semibold">{formatPrice(option.priceCents, option.currency)}</span>
