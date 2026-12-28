@@ -1,6 +1,7 @@
 import "server-only";
 import { supabaseEnv } from "@/lib/env";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { siteUrl } from "@/lib/site";
 
 export type Check = { name: string; ok: boolean; detail: string };
 
@@ -50,7 +51,7 @@ export function checkServices(): Promise<Check[]> {
 export function checkSettings(): Check[] {
   const present = (name: string, ok: boolean) => ({ name, ok, detail: ok ? "Configurado" : "Sin configurar" });
   return [
-    present("Dirección pública de la web", Boolean(process.env.NEXT_PUBLIC_SITE_URL)),
+    present("Dirección pública de la web", !siteUrl().startsWith("http://localhost")),
     present("Cobros con Stripe", Boolean(process.env.STRIPE_SECRET_KEY)),
     present("Avisos de pago de Stripe", Boolean(process.env.STRIPE_WEBHOOK_SECRET)),
   ];
