@@ -1,9 +1,11 @@
 "use server";
 
+import { headers } from "next/headers";
 import { z } from "zod";
 import { supabaseEnv } from "@/lib/env";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { contactSchema } from "./contact-schema";
+import { originFingerprint } from "./origin";
 
 export type ContactState = {
   error?: string;
@@ -46,6 +48,7 @@ export async function sendContactRequest(_: ContactState, form: FormData): Promi
     p_message: message,
     p_phone: phone || undefined,
     p_course: courseId,
+    p_origin: originFingerprint((await headers()).get("x-forwarded-for"), process.env.SUPABASE_SECRET_KEY),
   });
   if (error) {
     console.error("create_contact_request", error);

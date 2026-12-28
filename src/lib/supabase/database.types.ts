@@ -55,6 +55,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"app_errors": {
+                  Row: {
+                    "digest": string | null,"fingerprint": string,"first_seen_at": string,"kind": string,"last_seen_at": string,"message": string,"occurrences": number,"resolved_at": string | null,"route": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "digest"?: string | null,"fingerprint": string,"first_seen_at"?: string,"kind": string,"last_seen_at"?: string,"message": string,"occurrences"?: number,"resolved_at"?: string | null,"route": string
+                  }
+                  Update: {
+                    "digest"?: string | null,"fingerprint"?: string,"first_seen_at"?: string,"kind"?: string,"last_seen_at"?: string,"message"?: string,"occurrences"?: number,"resolved_at"?: string | null,"route"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"certificates": {
                   Row: {
                     "code": string,"course_id": string | null,"id": string,"issued_at": string,"issued_by": string | null,"level_id": string | null,"revoked_at": string | null,"storage_path": string | null,"student_name": string,"title": string,"user_id": string | null
@@ -521,6 +535,52 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"support_messages": {
+                  Row: {
+                    "author_id": string | null,"body": string,"created_at": string,"from_support": boolean,"id": string,"internal": boolean,"ticket_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id"?: string | null,"body": string,"created_at"?: string,"from_support"?: boolean,"id"?: string,"internal"?: boolean,"ticket_id": string
+                  }
+                  Update: {
+                    "author_id"?: string | null,"body"?: string,"created_at"?: string,"from_support"?: boolean,"id"?: string,"internal"?: boolean,"ticket_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "support_messages_author_id_fkey"
+      columns: ["author_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "support_messages_ticket_id_fkey"
+      columns: ["ticket_id"]
+isOneToOne: false
+      referencedRelation: "support_tickets"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"support_tickets": {
+                  Row: {
+                    "category": Database["public"]['Enums']["ticket_category"],"contact_email": string,"contact_name": string,"created_at": string,"description": string,"id": string,"number": number,"priority": Database["public"]['Enums']["ticket_priority"],"reporter_id": string | null,"search": string | null,"status": Database["public"]['Enums']["ticket_status"],"subject": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category"?: Database["public"]['Enums']["ticket_category"],"contact_email"?: string,"contact_name"?: string,"created_at"?: string,"description": string,"id"?: string,"number"?: never,"priority"?: Database["public"]['Enums']["ticket_priority"],"reporter_id"?: string | null,"search"?: never,"status"?: Database["public"]['Enums']["ticket_status"],"subject": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "category"?: Database["public"]['Enums']["ticket_category"],"contact_email"?: string,"contact_name"?: string,"created_at"?: string,"description"?: string,"id"?: string,"number"?: never,"priority"?: Database["public"]['Enums']["ticket_priority"],"reporter_id"?: string | null,"search"?: never,"status"?: Database["public"]['Enums']["ticket_status"],"subject"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "support_tickets_reporter_id_fkey"
+      columns: ["reporter_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -537,7 +597,7 @@ isOneToOne: false
 { Args: { "p_module": string }; Returns: boolean
                            },
 "create_contact_request":
-{ Args: { "p_course"?: string,"p_email": string,"p_message": string,"p_name": string,"p_phone"?: string }; Returns: boolean
+{ Args: { "p_course"?: string,"p_email": string,"p_message": string,"p_name": string,"p_origin"?: string,"p_phone"?: string }; Returns: boolean
                            },
 "create_order":
 { Args: { "p_items": Json,"p_user": string }; Returns: {
@@ -554,6 +614,9 @@ isOneToOne: false
 { Args: { "p_level": string,"p_user"?: string }; Returns: {
               "approved": boolean,"completed": boolean
             }[]
+                           },
+"record_app_error":
+{ Args: { "p_digest"?: string,"p_fingerprint": string,"p_kind": string,"p_message": string,"p_route": string }; Returns: undefined
                            },
 "refund_payment":
 { Args: { "p_intent": string }; Returns: undefined
@@ -581,7 +644,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "order_status": "pending"|"paid"|"fulfilled"|"cancelled"|"refunded","payment_status": "pending"|"paid"|"failed"|"refunded","submission_status": "submitted"|"approved"|"rejected","subscription_status": "pending"|"active"|"past_due"|"cancelled","user_role": "client"|"admin"|"support","video_source": "storage"|"external"
+            "order_status": "pending"|"paid"|"fulfilled"|"cancelled"|"refunded","payment_status": "pending"|"paid"|"failed"|"refunded","submission_status": "submitted"|"approved"|"rejected","subscription_status": "pending"|"active"|"past_due"|"cancelled","ticket_category": "account"|"classes"|"practices"|"payments"|"shop"|"other","ticket_priority": "low"|"normal"|"high","ticket_status": "open"|"in_progress"|"resolved","user_role": "client"|"admin"|"support","video_source": "storage"|"external"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -697,7 +760,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "order_status": ["pending", "paid", "fulfilled", "cancelled", "refunded"],"payment_status": ["pending", "paid", "failed", "refunded"],"submission_status": ["submitted", "approved", "rejected"],"subscription_status": ["pending", "active", "past_due", "cancelled"],"user_role": ["client", "admin", "support"],"video_source": ["storage", "external"]
+            "order_status": ["pending", "paid", "fulfilled", "cancelled", "refunded"],"payment_status": ["pending", "paid", "failed", "refunded"],"submission_status": ["submitted", "approved", "rejected"],"subscription_status": ["pending", "active", "past_due", "cancelled"],"ticket_category": ["account", "classes", "practices", "payments", "shop", "other"],"ticket_priority": ["low", "normal", "high"],"ticket_status": ["open", "in_progress", "resolved"],"user_role": ["client", "admin", "support"],"video_source": ["storage", "external"]
           }
         }
 } as const

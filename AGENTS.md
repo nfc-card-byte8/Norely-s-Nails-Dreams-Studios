@@ -23,11 +23,12 @@ Interfaz en español. Código en inglés; rutas y carpetas de área en español.
 | Área | Rutas | Código propio | Quién entra |
 | --- | --- | --- | --- |
 | Web pública | `src/app/(publico)` | `src/features/publico` | Cualquiera |
-| Cuenta | `src/app/(acceso)`, `src/app/auth` | `src/features/cuenta` | Cualquiera |
+| Cuenta | `src/app/(acceso)` | `src/features/cuenta` | Cualquiera |
 | Alumnas | `src/app/alumna` | `src/features/alumna` | `client`, `admin` |
 | Administración | `src/app/admin` | `src/features/admin` | `admin` |
 | Pagos y tienda | `src/app/(publico)/{tienda,pagar,pago}`, `src/app/api/webhooks` | `src/features/pagos`, `src/features/tienda` | Según la página |
 | Soporte | `src/app/soporte` | `src/features/soporte` | `support` o `admin`, y además la clave |
+| Ayuda | `src/app/ayuda` | `src/features/soporte` | Cualquier cuenta: avisa a soporte y ve sus respuestas |
 
 Trabaja dentro de tu área. `src/components`, `src/lib` y las migraciones ya aplicadas son comunes: cámbialas solo si
 hace falta, en un cambio pequeño. El menú de cada área está en su `nav.ts`.
@@ -45,6 +46,11 @@ hace falta, en un cambio pequeño. El menú de cada área está en su `nav.ts`.
   vende y se enseña en la web pública filtra siempre por `published`.
 - El nivel se completa con todas sus clases en `lesson_progress`. Solo entonces se admiten entregas, y solo con todas
   las prácticas aprobadas se admite un certificado. `level_status` devuelve ambas cosas.
+
+## Errores
+
+- Lanza los errores que no esperas (`if (error) throw error`): `src/instrumentation.ts` los anota en Soporte > Errores.
+- No pongas datos personales en el mensaje. `redact` quita correos, claves e identificadores, pero no nombres.
 
 ## Área de alumnas
 

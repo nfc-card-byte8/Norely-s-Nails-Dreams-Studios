@@ -20,6 +20,7 @@ export default async function CoursePage({ params }: PageProps<"/cursos/[slug]">
   const course = await getCourse((await params).slug);
   if (!course) notFound();
   const { levels, slug } = course;
+  const sellsModules = levels.some((level) => level.modules.some((module) => (module.price_cents ?? module.monthly_price_cents) !== null));
   return (
     <>
       <section className="bg-hueso-claro">
@@ -51,6 +52,12 @@ export default async function CoursePage({ params }: PageProps<"/cursos/[slug]">
       <div className="mx-auto max-w-6xl px-5 py-14 sm:py-20">
         {course.description && <p className="mb-14 max-w-prose whitespace-pre-line text-lg">{course.description}</p>}
         <h2 className="text-titular-m">Temario</h2>
+        {sellsModules && (
+          <p className="mt-3 max-w-prose text-tinta-suave">
+            Un módulo suelto abre solo sus clases. Para entregar las prácticas y optar al certificado hace falta el nivel
+            completo.
+          </p>
+        )}
         {levels.length === 0 ? (
           <p className="mt-4 text-tinta-suave">Los niveles de este curso se publicarán pronto.</p>
         ) : (

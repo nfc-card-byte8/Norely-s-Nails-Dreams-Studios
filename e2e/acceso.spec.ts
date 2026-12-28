@@ -32,13 +32,17 @@ test("registro, confirmación por correo, salida y contraseña nueva", async ({ 
   await expect(page.getByText("Confirma tu correo antes de entrar.")).toBeVisible();
 
   const link = await mailLink(email, "Confirmar mi correo");
+  // Abrir el enlace no lo gasta: lo hace el botón.
+  await fetch(link);
   await page.goto(link);
+  await page.getByRole("button", { name: "Activar mi cuenta" }).click();
   await expect(page).toHaveURL(/\/alumna$/);
   await expect(page.getByRole("heading", { name: "Hola, Lucía" })).toBeVisible();
 
   await page.getByRole("button", { name: "Salir" }).click();
   await expect(page.getByRole("link", { name: "Entrar" })).toBeVisible();
   await page.goto(link);
+  await page.getByRole("button", { name: "Activar mi cuenta" }).click();
   await expect(page.getByText("Ese enlace ya se ha usado o ha caducado.")).toBeVisible();
 
   await page.goto("/recuperar");
@@ -46,6 +50,7 @@ test("registro, confirmación por correo, salida y contraseña nueva", async ({ 
   await page.getByRole("button", { name: "Enviar enlace" }).click();
   await expect(page.getByText(`Si hay una cuenta con ${email}`)).toBeVisible();
   await page.goto(await mailLink(email, "Crear contraseña"));
+  await page.getByRole("button", { name: "Continuar" }).click();
   await page.getByLabel("Contraseña nueva").fill("Otra-clave-larga-8");
   await page.getByRole("button", { name: "Guardar contraseña" }).click();
   await expect(page).toHaveURL(/\/alumna$/);
@@ -89,7 +94,7 @@ test("soporte necesita además la clave, y se bloquea tras 5 fallos", async ({ p
   await tryKey(page, "equivocada");
   await expect(page.getByText("Esa clave no es correcta.")).toBeVisible();
   await tryKey(page, process.env.SUPPORT_ACCESS_KEY!);
-  await expect(page.getByText("La sección está abierta en esta sesión.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Estado de la app" })).toBeVisible();
 
   const other = await (await browser.newContext()).newPage();
   await signIn(other, email);

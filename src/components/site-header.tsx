@@ -33,7 +33,7 @@ export async function SiteHeader() {
             <Link href="/entrar" className={LINK}>Entrar</Link>
           )}
         </nav>
-        <nav aria-label="Principal" className="flex w-full items-center justify-between gap-x-6 md:order-1 md:w-auto md:justify-start">
+        <nav aria-label="Principal" className="flex w-full items-center justify-between gap-x-3 sm:gap-x-6 md:order-1 md:w-auto md:justify-start">
           <Link href="/academia" className={LINK}>Academia</Link>
           <Link href="/cursos" className={LINK}>Cursos</Link>
           <Link href="/tienda" className={LINK}>Tienda</Link>
