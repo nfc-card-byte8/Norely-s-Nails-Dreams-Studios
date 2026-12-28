@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/ui";
 import { saveContent } from "@/features/admin/contenido/actions";
-import { AddForm, DeleteSection, hiddenBy, ItemList, PriceField, PublishedField } from "@/features/admin/contenido/parts";
+import { AddForm, DeleteSection, hiddenBy, ItemList, PriceFields, PublishedField } from "@/features/admin/contenido/parts";
 import { ActionForm, TextArea, TextField } from "@/features/admin/form";
 import { adminClient, must, uuidOr404 } from "@/features/admin/server";
 import { Section, Trail } from "@/features/admin/ui";
@@ -31,7 +31,7 @@ export default async function ModulePage({ params }: PageProps<"/admin/cursos/mo
         <ActionForm action={saveContent.bind(null, "module", id)} submit="Guardar cambios">
           <TextField label="Título" name="title" defaultValue={mod.title} />
           <TextArea label="Resumen" name="summary" rows={2} defaultValue={mod.summary} />
-          <PriceField value={mod.price_cents} />
+          <PriceFields once={mod.price_cents} monthly={mod.monthly_price_cents} />
           <PublishedField kind="module" id={id} value={mod.published} hiddenBy={hiddenBy(course, level)} />
         </ActionForm>
       </div>

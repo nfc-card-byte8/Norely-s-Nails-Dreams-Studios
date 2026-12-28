@@ -61,13 +61,15 @@ test.beforeEach(async ({ page }) => {
 test("crea un curso completo, con vídeo y guía, y lo encuentra", async ({ page }) => {
   await page.goto("/admin/cursos");
   await add(page, "curso", course);
-  await page.getByLabel("Precio en euros").fill("gratis");
+  await page.getByLabel("Precio en euros", { exact: true }).fill("gratis");
   await page.getByRole("button", { name: "Guardar cambios" }).click();
   await expect(page.getByText("Escribe un precio como 120 o 49,90.")).toBeVisible();
-  await expect(page.getByLabel("Precio en euros")).toHaveValue("gratis");
-  await page.getByLabel("Precio en euros").fill("120,50");
+  await expect(page.getByLabel("Precio en euros", { exact: true })).toHaveValue("gratis");
+  await page.getByLabel("Precio en euros", { exact: true }).fill("120,50");
+  await page.getByLabel("Precio al mes en euros").fill("25");
   await publish(page);
-  await expect(page.getByLabel("Precio en euros")).toHaveValue("120,50");
+  await expect(page.getByLabel("Precio al mes en euros")).toHaveValue("25");
+  await expect(page.getByLabel("Precio en euros", { exact: true })).toHaveValue("120,50");
 
   await page.getByLabel("Subir una imagen").setInputFiles("public/marca/emblema.webp");
   await page.getByRole("button", { name: "Subir imagen" }).click();
@@ -222,6 +224,18 @@ test("invita, edita y elimina clientes", async ({ page }) => {
   await expect(page.getByText("Datos guardados.")).toBeVisible();
   await expect(page.getByLabel("Correo")).toHaveValue(`eva2-${stamp}@test.local`);
 
+  // Con una cuota en marcha la cuenta no se puede eliminar.
+  const { data: target } = await db.from("courses").select("id").eq("title", course).single().throwOnError();
+  const { data: quota } = await db.from("subscriptions").insert({
+    user_id: student.id, customer_email: student.email, description: "Manicura", course_id: target!.id, amount_cents: 2500, status: "active",
+  }).select("id").single().throwOnError();
+  await db.from("access_grants").insert({ user_id: student.id, course_id: target!.id, subscription_id: quota!.id }).throwOnError();
+  await page.goto(`/admin/clientes/${student.id}`);
+  await expect(page.getByText("sin fecha de fin. Cuota mensual.")).toBeVisible();
+  await page.getByRole("button", { name: "Eliminar cuenta" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Eliminar cuenta" }).click();
+  await expect(page.getByText("Tiene una cuota mensual en marcha.")).toBeVisible();
+  await db.from("subscriptions").update({ status: "cancelled" }).eq("id", quota!.id).throwOnError();
   await page.goto(`/admin/clientes/${student.id}`);
   await page.getByRole("button", { name: "Eliminar cuenta" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Eliminar cuenta" }).click();
@@ -242,7 +256,7 @@ test("una alumna no abre ninguna página del panel", async ({ page, browser }) =
   }
   await page.goto("/admin/cursos");
   await page.getByRole("link", { name: course }).click();
-  await expect(page.getByText("deja de verse para todo el mundo, también para quien ya ha pagado")).toBeVisible();
+  await expect(page.getByText("Quien ya lo ha comprado lo conserva.")).toBeVisible();
   await page.getByRole("button", { name: "Eliminar curso" }).click();
   await expect(page.getByRole("dialog")).toContainText("1 clase con sus vídeos y guías");
   await page.getByRole("dialog").getByRole("button", { name: "Eliminar" }).click();

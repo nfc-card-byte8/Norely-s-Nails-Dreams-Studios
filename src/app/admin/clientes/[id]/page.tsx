@@ -5,7 +5,7 @@ import { Nail } from "@/components/nail";
 import { PageHeader } from "@/components/ui";
 import { CandidateList, CertificateList } from "@/features/admin/certificados/lists";
 import { deleteClient, grantAccess, revokeAccess, saveClient, saveRole } from "@/features/admin/clientes/actions";
-import { PAYMENTS, ROLES } from "@/features/admin/clientes/labels";
+import { PAYMENTS, ROLES, SUBSCRIPTIONS } from "@/features/admin/clientes/labels";
 import { STATUS } from "@/features/admin/entregas/labels";
 import { ActionForm, ConfirmButton, SelectField, TextField } from "@/features/admin/form";
 import { formatDate } from "@/features/admin/parse";
@@ -29,7 +29,7 @@ export default async function ClientPage({ params }: PageProps<"/admin/clientes/
   const client = must(await db.from("profiles").select("*").eq("id", id).maybeSingle());
   if (!client) notFound();
 
-  const [grants, courses, progress, submissions, certificates, candidates, payments] = await Promise.all([
+  const [grants, courses, progress, submissions, certificates, candidates, payments, subscriptions] = await Promise.all([
     db.from("access_grants").select("*, courses(title), levels(title, courses(title)), modules(title, levels(title, courses(title)))")
       .eq("user_id", id).order("created_at", { ascending: false }).then(must),
     db.from("courses").select("id, title, levels(id, title, published, modules(id, title, published, lessons(id, published)))")
@@ -41,6 +41,8 @@ export default async function ClientPage({ params }: PageProps<"/admin/clientes/
     db.rpc("certificate_candidates", { p_user: id }).then(must),
     db.from("payments").select("id, description, amount_cents, currency, status, created_at").eq("user_id", id)
       .order("created_at", { ascending: false }).then(must),
+    db.from("subscriptions").select("id, description, amount_cents, currency, status, cancel_at, current_period_end").eq("user_id", id)
+      .neq("status", "pending").order("created_at", { ascending: false }).then(must),
   ]);
 
   const now = new Date().toISOString();
@@ -75,13 +77,14 @@ export default async function ClientPage({ params }: PageProps<"/admin/clientes/
                 <li key={g.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3">
                   <div className="min-w-52 flex-1">
                     <p className="font-semibold">{label}</p>
-                    <p className="text-sm text-tinta-suave">{state.text}. {g.payment_id ? "Pagado en la web" : "Dado a mano"}.</p>
+                    <p className="text-sm text-tinta-suave">{state.text}. {g.subscription_id ? "Cuota mensual" : g.payment_id ? "Pagado en la web" : "Dado a mano"}.</p>
                   </div>
                   {state.active ? (
                     <>
                       <Badge tone="oro">Vigente</Badge>
                       <ConfirmButton action={revokeAccess.bind(null, g.id)} trigger="Retirar" triggerLabel={`Retirar acceso a ${label}`} title="¿Retirar el acceso?" confirm="Retirar acceso">
                         <p>{name} dejará de ver {label} en cuanto lo retires.</p>
+                        {g.subscription_id && <p>Cancela también su cuota en Stripe. Si no, le seguirá cobrando y el próximo pago volverá a abrir el acceso.</p>}
                         {g.payment_id && <p>No devuelve el dinero. Las devoluciones se hacen desde Stripe y retiran el acceso solas.</p>}
                       </ConfirmButton>
                     </>
@@ -144,6 +147,27 @@ export default async function ClientPage({ params }: PageProps<"/admin/clientes/
         <Section title="Certificados">
           <CandidateList candidates={candidates} />
           <CertificateList certificates={certificates} />
+        </Section>
+      )}
+
+      {subscriptions.length > 0 && (
+        <Section title="Cuotas mensuales" intro="Las bajas y las devoluciones se hacen desde Stripe.">
+          <ul className={ROWS}>
+            {subscriptions.map((s) => (
+              <li key={s.id} className="flex flex-wrap items-center gap-x-4 py-3">
+                <div className="min-w-52 flex-1">
+                  <p className="font-semibold">{s.description}</p>
+                  {s.status !== "cancelled" && (s.cancel_at ?? s.current_period_end) && (
+                    <p className="text-sm text-tinta-suave">
+                      {s.cancel_at ? `Dada de baja, termina el ${formatDate(s.cancel_at)}` : `Próximo cobro: ${formatDate(s.current_period_end!)}`}
+                    </p>
+                  )}
+                </div>
+                <span>{formatPrice(s.amount_cents, s.currency)} al mes</span>
+                <Badge tone={s.status === "active" ? "oro" : s.status === "past_due" ? "lacre" : "suave"}>{SUBSCRIPTIONS[s.status]}</Badge>
+              </li>
+            ))}
+          </ul>
         </Section>
       )}
 

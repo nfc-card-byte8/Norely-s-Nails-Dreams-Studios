@@ -9,9 +9,12 @@ import { createContent, deleteContent, moveContent, removeImage } from "./action
 import { KINDS, type ContentKind } from "./kinds";
 import { UploadForm } from "./upload-form";
 
-export function PriceField({ value }: { value: number | null }) {
+export function PriceFields({ once, monthly }: { once: number | null; monthly: number | null }) {
   return (
-    <TextField label="Precio en euros" name="price_cents" inputMode="decimal" defaultValue={priceInput(value)} hint="Déjalo vacío para mostrar «A consultar»." />
+    <div className="grid gap-5 sm:grid-cols-2">
+      <TextField label="Precio en euros" name="price_cents" inputMode="decimal" defaultValue={priceInput(once)} hint="Se paga una sola vez. Con los dos vacíos se muestra «A consultar»." />
+      <TextField label="Precio al mes en euros" name="monthly_price_cents" inputMode="decimal" defaultValue={priceInput(monthly)} hint="Cuota mensual. Cambiarlo no afecta a quien ya paga una." />
+    </div>
   );
 }
 
@@ -22,11 +25,24 @@ const getImpact = cache(async (kind: ContentKind, id: string) => {
 });
 
 export async function PublishedField({ kind, id, value, hiddenBy }: { kind: ContentKind; id: string; value: boolean; hiddenBy?: string }) {
-  const { students } = await getImpact(kind, id);
-  const hint = hiddenBy ? `Ahora no se ve aunque lo publiques: ${hiddenBy} está oculto.`
-    : kind === "product" ? "Si lo desmarcas, deja de verse en la tienda. No se borra nada."
-    : `Si lo desmarcas, deja de verse para todo el mundo, también para quien ya ha pagado${students > 0 ? ` (${count(students, "alumna con acceso vigente", "alumnas con acceso vigente")})` : ""}. No se borra nada.`;
-  return <CheckField label="Publicado" name="published" defaultChecked={value} hint={hint} />;
+  const { outer_students } = await getImpact(kind, id);
+  const affected = outer_students > 0 ? ` (ahora, ${count(outer_students, "alumna", "alumnas")})` : "";
+  const hint: Partial<Record<ContentKind, string>> = {
+    course: "Si lo desmarcas, deja de venderse. Quien ya lo ha comprado lo conserva.",
+    level: `Si lo desmarcas, deja de venderse. Quien lo compró suelto lo conserva, pero deja de verlo quien compró el curso completo${affected}.`,
+    module: `Si lo desmarcas, deja de venderse. Quien lo compró suelto lo conserva, pero deja de verlo quien compró el nivel o el curso${affected}.`,
+    lesson: `Si la desmarcas, deja de verla todo el mundo, también quien ya ha pagado${affected}. No se borra nada.`,
+    practice: `Si la desmarcas, deja de verla todo el mundo, también quien ya ha pagado${affected}. No se borra nada.`,
+    product: "Si lo desmarcas, deja de verse en la tienda. No se borra nada.",
+  };
+  return (
+    <CheckField
+      label="Publicado"
+      name="published"
+      defaultChecked={value}
+      hint={`${hiddenBy ? `Ahora no sale en la web aunque lo publiques, porque ${hiddenBy} está oculto. ` : ""}${hint[kind]}`}
+    />
+  );
 }
 
 /** El primer contenedor oculto, si lo hay: esconde todo lo que tiene dentro. */
@@ -115,10 +131,10 @@ export async function DeleteSection({ kind, id, title, parentPath }: { kind: Con
         {impact.submissions > 0 && (
           <p className="font-semibold text-lacre">Se borran {count(impact.submissions, "práctica entregada", "prácticas entregadas")}, con su valoración.</p>
         )}
-        <p>
-          Si quieres poder recuperarlo, desmarca «Publicado» y guarda.
-          {impact.students > 0 && " Mientras esté oculto, las alumnas con acceso tampoco lo verán."}
-        </p>
+        {impact.outer_students > 0 && (
+          <p className="font-semibold text-lacre">{count(impact.outer_students, "alumna que ya ha pagado dejará de verlo.", "alumnas que ya han pagado dejarán de verlo.")}</p>
+        )}
+        <p>Si quieres poder recuperarlo, desmarca «Publicado» y guarda.</p>
       </ConfirmButton>
     </div>
   );

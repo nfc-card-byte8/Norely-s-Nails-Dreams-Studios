@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { formatPrice } from "@/lib/format";
+import { formatPrices } from "@/lib/format";
 import { mediaUrl, type listCourses } from "./courses";
 import { Fingertip } from "./hand";
 
@@ -42,7 +42,7 @@ export function CourseList({ courses, heading: Heading = "h2" }: {
               </p>
             )}
           </div>
-          <p className="font-semibold">{formatPrice(course.price_cents, course.currency)}</p>
+          <p className="font-semibold">{formatPrices(course.price_cents, course.monthly_price_cents, course.currency)}</p>
         </li>
       ))}
     </ul>

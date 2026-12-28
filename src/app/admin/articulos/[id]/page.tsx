@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/ui";
 import { saveContent } from "@/features/admin/contenido/actions";
-import { DeleteSection, ImageEditor, PriceField, PublishedField } from "@/features/admin/contenido/parts";
+import { DeleteSection, ImageEditor, PublishedField } from "@/features/admin/contenido/parts";
 import { ActionForm, TextArea, TextField } from "@/features/admin/form";
+import { priceInput } from "@/features/admin/parse";
 import { adminClient, must, uuidOr404 } from "@/features/admin/server";
 import { Section, Trail } from "@/features/admin/ui";
 
@@ -22,7 +23,7 @@ export default async function ProductPage({ params }: PageProps<"/admin/articulo
         <ActionForm action={saveContent.bind(null, "product", id)} submit="Guardar cambios">
           <TextField label="Nombre" name="name" defaultValue={product.name} />
           <TextArea label="Descripción" name="description" rows={6} defaultValue={product.description} />
-          <PriceField value={product.price_cents} />
+          <TextField label="Precio en euros" name="price_cents" inputMode="decimal" defaultValue={priceInput(product.price_cents)} hint="Déjalo vacío para mostrar «A consultar»." />
           <input type="hidden" name="previous_stock" value={product.stock} />
           <TextField label="Unidades disponibles" name="stock" inputMode="numeric" defaultValue={product.stock} hint="Las compras las descuentan solas." />
           <PublishedField kind="product" id={id} value={product.published} />

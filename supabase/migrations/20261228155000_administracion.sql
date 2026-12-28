@@ -136,18 +136,40 @@ language sql stable set search_path = '' as $$
                            when 'practice' then p.id end;
 $$;
 
--- Lo que se pierde al eliminar, para avisar antes.
+-- A quién afecta eliminar u ocultar algo, para avisar antes. `students` tiene acceso a esto o a
+-- algo de dentro; `outer_students`, a algo que lo contiene (el curso de un nivel, por ejemplo).
 create function public.content_impact(p_kind public.content_kind, p_id uuid)
-returns table (lessons integer, students integer, submissions integer)
+returns table (lessons integer, students integer, outer_students integer, submissions integer)
 language sql stable set search_path = '' as $$
+  with node as (
+    select l.course_id, l.id as level_id, null::uuid as module_id from public.levels l
+      where p_kind = 'level' and l.id = p_id
+    union all
+    select l.course_id, l.id, m.id from public.modules m join public.levels l on l.id = m.level_id
+      where (p_kind = 'module' and m.id = p_id)
+         or (p_kind = 'lesson' and m.id = (select le.module_id from public.lessons le where le.id = p_id))
+    union all
+    select l.course_id, l.id, null from public.practices p join public.levels l on l.id = p.level_id
+      where p_kind = 'practice' and p.id = p_id
+  ), active as (
+    select g.user_id, g.course_id, g.level_id, g.module_id,
+           m.level_id as module_level, l.course_id as inner_course
+    from public.access_grants g
+    left join public.modules m on m.id = g.module_id
+    left join public.levels l on l.id = coalesce(g.level_id, m.level_id)
+    where g.revoked_at is null and (g.expires_at is null or g.expires_at > now())
+  )
   select
     (select count(*)::int from private.lessons_in(p_kind, p_id)),
-    (select count(distinct g.user_id)::int from public.access_grants g
-      left join public.modules m on m.id = g.module_id
-      left join public.levels l on l.id = coalesce(g.level_id, m.level_id)
-      where g.revoked_at is null and (g.expires_at is null or g.expires_at > now())
-        and p_id = case p_kind when 'course' then coalesce(g.course_id, l.course_id)
-                               when 'level' then l.id when 'module' then m.id end),
+    (select count(distinct a.user_id)::int from active a
+      where p_id = case p_kind when 'course' then coalesce(a.course_id, a.inner_course)
+                               when 'level' then coalesce(a.level_id, a.module_level)
+                               when 'module' then a.module_id end),
+    (select count(distinct a.user_id)::int from active a join node n
+      on a.course_id = n.course_id
+      or (p_kind in ('module', 'lesson', 'practice') and a.level_id = n.level_id)
+      or (p_kind = 'lesson' and a.module_id = n.module_id)
+      or (p_kind = 'practice' and a.module_level = n.level_id)),
     (select count(*)::int from public.practice_submissions s
       where s.practice_id in (select private.practices_in(p_kind, p_id)));
 $$;

@@ -94,6 +94,13 @@ select results_eq($$select lessons, students, submissions from public.content_im
   'values (1, 1, 1)', 'avisa de lo que se pierde');
 select results_eq($$select lessons, students, submissions from public.content_impact('product', tests.id('articulo'))$$,
   'values (0, 0, 0)', 'un artículo no arrastra nada');
+-- La alumna compró el nivel: ocultar su módulo o su clase le afecta desde fuera.
+select results_eq($$select students, outer_students from public.content_impact('level', tests.id('nivel'))$$,
+  'values (1, 0)', 'quien compró el nivel cuenta como suya');
+select results_eq($$select students, outer_students from public.content_impact('module', tests.id('modulo'))$$,
+  'values (0, 1)', 'y en su módulo, como compra que lo contiene');
+select results_eq($$select students, outer_students from public.content_impact('lesson', tests.id('clase'))$$,
+  'values (0, 1)', 'igual que en su clase');
 select is(jsonb_array_length(public.delete_content('course', tests.id('curso'))), 2, 'devuelve la guía y la foto de la entrega');
 select is((select count(*)::int from public.lessons), 0, 'elimina también lo que contiene');
 select is((select count(*)::int from public.certificates), 1, 'el certificado emitido se conserva');

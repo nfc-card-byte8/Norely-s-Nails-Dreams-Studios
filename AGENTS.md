@@ -26,7 +26,7 @@ Interfaz en español. Código en inglés; rutas y carpetas de área en español.
 | Cuenta | `src/app/(acceso)` | `src/features/cuenta` | Cualquiera |
 | Alumnas | `src/app/alumna` | `src/features/alumna` | `client`, `admin` |
 | Administración | `src/app/admin` | `src/features/admin` | `admin` |
-| Pagos y tienda | `src/app/(publico)/tienda`, `src/app/api/webhooks` | `src/features/pagos`, `src/features/tienda` | Según la página |
+| Pagos y tienda | `src/app/(publico)/{tienda,pagar,pago}`, `src/app/api/webhooks` | `src/features/pagos`, `src/features/tienda` | Según la página |
 | Soporte | `src/app/soporte` | `src/features/soporte` | `support` o `admin`, y además la clave |
 | Ayuda | `src/app/ayuda` | `src/features/soporte` | Cualquier cuenta: avisa a soporte y ve sus respuestas |
 
@@ -42,6 +42,8 @@ hace falta, en un cambio pequeño. El menú de cada área está en su `nav.ts`.
   (no hay sesión) o después de comprobar el rol.
 - «Estar al día» es tener una fila vigente en `access_grants`. Pagos la crea o amplía `expires_at`; una devolución
   rellena `revoked_at`. `can_access_lesson` y `can_access_module` responden por la persona conectada.
+- Un acceso vigente ignora `published` en lo comprado y en lo que lo contiene, no en lo que hay dentro. Lo que se
+  vende y se enseña en la web pública filtra siempre por `published`.
 - El nivel se completa con todas sus clases en `lesson_progress`. Solo entonces se admiten entregas, y solo con todas
   las prácticas aprobadas se admite un certificado. `level_status` devuelve ambas cosas.
 
@@ -66,7 +68,7 @@ hace falta, en un cambio pequeño. El menú de cada área está en su `nav.ts`.
 - Cada cambio es una migración nueva (`npx supabase migration new nombre`). Las tablas nuevas no se exponen solas:
   activa RLS, concede permisos y añade pruebas en `supabase/tests`.
 - Después, `npm run db:types`.
-- `price_cents` nulo significa «A consultar»; usa `formatPrice`.
+- `price_cents` y `monthly_price_cents` nulos significan «A consultar»; usa `formatPrice` o `formatPrices`.
 - Los archivos van en depósitos privados con las rutas que indica el final de la migración base. Se entregan con
   enlaces firmados de corta duración. En el plan gratuito cada archivo admite 50 MB; un vídeo mayor va como
   `source = 'external'`.
@@ -77,6 +79,16 @@ hace falta, en un cambio pequeño. El menú de cada área está en su `nav.ts`.
 - Crear, ordenar y eliminar contenido pasa por `create_content`, `move_content` y `delete_content`. Un tipo nuevo se añade
   en `private.content_table` y en `src/features/admin/contenido/kinds.ts`.
 - Los archivos van del navegador al depósito con un permiso firmado, sin pasar por el servidor.
+
+## Pagos
+
+- Para cobrar contenido, enlaza a `/pagar/{course|level|module}/{id}?volver=/ruta` o usa `CoursePayment`.
+- El importe sale siempre de la base de datos. Un pago nace `pending` y solo lo cambian `settle_payment`,
+  `fail_payment` y `refund_payment`, que se pueden repetir sin efecto. Las llaman el webhook y `/pago/resultado`.
+- Una cuota mensual es una fila de `subscriptions`. `syncSubscription` lee siempre su estado actual en Stripe; cada
+  factura pagada crea un pago y amplía el único `access_grants` de esa cuota, con dos días de margen.
+- `create_order` descuenta `products.stock` al empezar la compra; si no se paga, `fail_payment` lo devuelve.
+- `e2e/stripe.ts` simula Stripe. No comprueba el formulario real: eso se prueba con claves de prueba.
 
 ## Diseño
 

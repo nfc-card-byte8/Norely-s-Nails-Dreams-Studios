@@ -6,14 +6,14 @@ export type Database = {
           Tables: {
             "access_grants": {
                   Row: {
-                    "course_id": string | null,"created_at": string,"expires_at": string | null,"id": string,"level_id": string | null,"module_id": string | null,"payment_id": string | null,"revoked_at": string | null,"starts_at": string,"user_id": string
+                    "course_id": string | null,"created_at": string,"expires_at": string | null,"id": string,"level_id": string | null,"module_id": string | null,"payment_id": string | null,"revoked_at": string | null,"starts_at": string,"subscription_id": string | null,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "course_id"?: string | null,"created_at"?: string,"expires_at"?: string | null,"id"?: string,"level_id"?: string | null,"module_id"?: string | null,"payment_id"?: string | null,"revoked_at"?: string | null,"starts_at"?: string,"user_id": string
+                    "course_id"?: string | null,"created_at"?: string,"expires_at"?: string | null,"id"?: string,"level_id"?: string | null,"module_id"?: string | null,"payment_id"?: string | null,"revoked_at"?: string | null,"starts_at"?: string,"subscription_id"?: string | null,"user_id": string
                   }
                   Update: {
-                    "course_id"?: string | null,"created_at"?: string,"expires_at"?: string | null,"id"?: string,"level_id"?: string | null,"module_id"?: string | null,"payment_id"?: string | null,"revoked_at"?: string | null,"starts_at"?: string,"user_id"?: string
+                    "course_id"?: string | null,"created_at"?: string,"expires_at"?: string | null,"id"?: string,"level_id"?: string | null,"module_id"?: string | null,"payment_id"?: string | null,"revoked_at"?: string | null,"starts_at"?: string,"subscription_id"?: string | null,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -39,6 +39,12 @@ isOneToOne: false
       columns: ["payment_id"]
 isOneToOne: false
       referencedRelation: "payments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "access_grants_subscription_id_fkey"
+      columns: ["subscription_id"]
+isOneToOne: true
+      referencedRelation: "subscriptions"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "access_grants_user_id_fkey"
@@ -122,14 +128,14 @@ isOneToOne: false
                   ]
                 },"courses": {
                   Row: {
-                    "cover_path": string | null,"created_at": string,"currency": string,"description": string,"id": string,"position": number,"price_cents": number | null,"published": boolean,"slug": string,"summary": string,"title": string,"updated_at": string
+                    "cover_path": string | null,"created_at": string,"currency": string,"description": string,"id": string,"monthly_price_cents": number | null,"position": number,"price_cents": number | null,"published": boolean,"slug": string,"summary": string,"title": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "cover_path"?: string | null,"created_at"?: string,"currency"?: string,"description"?: string,"id"?: string,"position"?: number,"price_cents"?: number | null,"published"?: boolean,"slug": string,"summary"?: string,"title": string,"updated_at"?: string
+                    "cover_path"?: string | null,"created_at"?: string,"currency"?: string,"description"?: string,"id"?: string,"monthly_price_cents"?: number | null,"position"?: number,"price_cents"?: number | null,"published"?: boolean,"slug": string,"summary"?: string,"title": string,"updated_at"?: string
                   }
                   Update: {
-                    "cover_path"?: string | null,"created_at"?: string,"currency"?: string,"description"?: string,"id"?: string,"position"?: number,"price_cents"?: number | null,"published"?: boolean,"slug"?: string,"summary"?: string,"title"?: string,"updated_at"?: string
+                    "cover_path"?: string | null,"created_at"?: string,"currency"?: string,"description"?: string,"id"?: string,"monthly_price_cents"?: number | null,"position"?: number,"price_cents"?: number | null,"published"?: boolean,"slug"?: string,"summary"?: string,"title"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -242,14 +248,14 @@ isOneToOne: false
                   ]
                 },"levels": {
                   Row: {
-                    "course_id": string,"created_at": string,"currency": string,"id": string,"position": number,"price_cents": number | null,"published": boolean,"summary": string,"title": string,"updated_at": string
+                    "course_id": string,"created_at": string,"currency": string,"id": string,"monthly_price_cents": number | null,"position": number,"price_cents": number | null,"published": boolean,"summary": string,"title": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "course_id": string,"created_at"?: string,"currency"?: string,"id"?: string,"position"?: number,"price_cents"?: number | null,"published"?: boolean,"summary"?: string,"title": string,"updated_at"?: string
+                    "course_id": string,"created_at"?: string,"currency"?: string,"id"?: string,"monthly_price_cents"?: number | null,"position"?: number,"price_cents"?: number | null,"published"?: boolean,"summary"?: string,"title": string,"updated_at"?: string
                   }
                   Update: {
-                    "course_id"?: string,"created_at"?: string,"currency"?: string,"id"?: string,"position"?: number,"price_cents"?: number | null,"published"?: boolean,"summary"?: string,"title"?: string,"updated_at"?: string
+                    "course_id"?: string,"created_at"?: string,"currency"?: string,"id"?: string,"monthly_price_cents"?: number | null,"position"?: number,"price_cents"?: number | null,"published"?: boolean,"summary"?: string,"title"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -262,14 +268,14 @@ isOneToOne: false
                   ]
                 },"modules": {
                   Row: {
-                    "created_at": string,"currency": string,"id": string,"level_id": string,"position": number,"price_cents": number | null,"published": boolean,"summary": string,"title": string,"updated_at": string
+                    "created_at": string,"currency": string,"id": string,"level_id": string,"monthly_price_cents": number | null,"position": number,"price_cents": number | null,"published": boolean,"summary": string,"title": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"currency"?: string,"id"?: string,"level_id": string,"position"?: number,"price_cents"?: number | null,"published"?: boolean,"summary"?: string,"title": string,"updated_at"?: string
+                    "created_at"?: string,"currency"?: string,"id"?: string,"level_id": string,"monthly_price_cents"?: number | null,"position"?: number,"price_cents"?: number | null,"published"?: boolean,"summary"?: string,"title": string,"updated_at"?: string
                   }
                   Update: {
-                    "created_at"?: string,"currency"?: string,"id"?: string,"level_id"?: string,"position"?: number,"price_cents"?: number | null,"published"?: boolean,"summary"?: string,"title"?: string,"updated_at"?: string
+                    "created_at"?: string,"currency"?: string,"id"?: string,"level_id"?: string,"monthly_price_cents"?: number | null,"position"?: number,"price_cents"?: number | null,"published"?: boolean,"summary"?: string,"title"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -328,14 +334,14 @@ isOneToOne: false
                   ]
                 },"payments": {
                   Row: {
-                    "amount_cents": number,"course_id": string | null,"created_at": string,"currency": string,"customer_email": string,"description": string,"id": string,"level_id": string | null,"module_id": string | null,"order_id": string | null,"paid_at": string | null,"status": Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id": string | null,"stripe_payment_intent_id": string | null,"updated_at": string,"user_id": string | null
+                    "amount_cents": number,"course_id": string | null,"created_at": string,"currency": string,"customer_email": string,"description": string,"id": string,"level_id": string | null,"module_id": string | null,"order_id": string | null,"paid_at": string | null,"status": Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id": string | null,"stripe_invoice_id": string | null,"stripe_payment_intent_id": string | null,"subscription_id": string | null,"updated_at": string,"user_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "amount_cents": number,"course_id"?: string | null,"created_at"?: string,"currency"?: string,"customer_email": string,"description": string,"id"?: string,"level_id"?: string | null,"module_id"?: string | null,"order_id"?: string | null,"paid_at"?: string | null,"status"?: Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id"?: string | null,"stripe_payment_intent_id"?: string | null,"updated_at"?: string,"user_id"?: string | null
+                    "amount_cents": number,"course_id"?: string | null,"created_at"?: string,"currency"?: string,"customer_email": string,"description": string,"id"?: string,"level_id"?: string | null,"module_id"?: string | null,"order_id"?: string | null,"paid_at"?: string | null,"status"?: Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id"?: string | null,"stripe_invoice_id"?: string | null,"stripe_payment_intent_id"?: string | null,"subscription_id"?: string | null,"updated_at"?: string,"user_id"?: string | null
                   }
                   Update: {
-                    "amount_cents"?: number,"course_id"?: string | null,"created_at"?: string,"currency"?: string,"customer_email"?: string,"description"?: string,"id"?: string,"level_id"?: string | null,"module_id"?: string | null,"order_id"?: string | null,"paid_at"?: string | null,"status"?: Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id"?: string | null,"stripe_payment_intent_id"?: string | null,"updated_at"?: string,"user_id"?: string | null
+                    "amount_cents"?: number,"course_id"?: string | null,"created_at"?: string,"currency"?: string,"customer_email"?: string,"description"?: string,"id"?: string,"level_id"?: string | null,"module_id"?: string | null,"order_id"?: string | null,"paid_at"?: string | null,"status"?: Database["public"]['Enums']["payment_status"],"stripe_checkout_session_id"?: string | null,"stripe_invoice_id"?: string | null,"stripe_payment_intent_id"?: string | null,"subscription_id"?: string | null,"updated_at"?: string,"user_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -361,6 +367,12 @@ isOneToOne: false
       columns: ["order_id"]
 isOneToOne: false
       referencedRelation: "orders"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "payments_subscription_id_fkey"
+      columns: ["subscription_id"]
+isOneToOne: false
+      referencedRelation: "subscriptions"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "payments_user_id_fkey"
@@ -484,6 +496,44 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"subscriptions": {
+                  Row: {
+                    "amount_cents": number,"cancel_at": string | null,"course_id": string | null,"created_at": string,"currency": string,"current_period_end": string | null,"customer_email": string,"description": string,"id": string,"level_id": string | null,"module_id": string | null,"status": Database["public"]['Enums']["subscription_status"],"stripe_checkout_session_id": string | null,"stripe_customer_id": string | null,"stripe_subscription_id": string | null,"updated_at": string,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_cents": number,"cancel_at"?: string | null,"course_id"?: string | null,"created_at"?: string,"currency"?: string,"current_period_end"?: string | null,"customer_email": string,"description": string,"id"?: string,"level_id"?: string | null,"module_id"?: string | null,"status"?: Database["public"]['Enums']["subscription_status"],"stripe_checkout_session_id"?: string | null,"stripe_customer_id"?: string | null,"stripe_subscription_id"?: string | null,"updated_at"?: string,"user_id"?: string | null
+                  }
+                  Update: {
+                    "amount_cents"?: number,"cancel_at"?: string | null,"course_id"?: string | null,"created_at"?: string,"currency"?: string,"current_period_end"?: string | null,"customer_email"?: string,"description"?: string,"id"?: string,"level_id"?: string | null,"module_id"?: string | null,"status"?: Database["public"]['Enums']["subscription_status"],"stripe_checkout_session_id"?: string | null,"stripe_customer_id"?: string | null,"stripe_subscription_id"?: string | null,"updated_at"?: string,"user_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "subscriptions_course_id_fkey"
+      columns: ["course_id"]
+isOneToOne: false
+      referencedRelation: "courses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "subscriptions_level_id_fkey"
+      columns: ["level_id"]
+isOneToOne: false
+      referencedRelation: "levels"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "subscriptions_module_id_fkey"
+      columns: ["module_id"]
+isOneToOne: false
+      referencedRelation: "modules"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "subscriptions_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"support_messages": {
                   Row: {
                     "author_id": string | null,"body": string,"created_at": string,"from_support": boolean,"id": string,"internal": boolean,"ticket_id": string
@@ -552,7 +602,7 @@ isOneToOne: false
                            },
 "content_impact":
 { Args: { "p_id": string,"p_kind": Database["public"]['Enums']["content_kind"] }; Returns: {
-              "lessons": number,"students": number,"submissions": number
+              "lessons": number,"outer_students": number,"students": number,"submissions": number
             }[]
                            },
 "create_contact_request":
@@ -561,8 +611,19 @@ isOneToOne: false
 "create_content":
 { Args: { "p_kind": Database["public"]['Enums']["content_kind"],"p_parent"?: string,"p_title": string }; Returns: string
                            },
+"create_order":
+{ Args: { "p_items": Json,"p_user": string }; Returns: {
+              "order_id": string,"payment_id": string
+            }[]
+                           },
 "delete_content":
 { Args: { "p_id": string,"p_kind": Database["public"]['Enums']["content_kind"] }; Returns: Json
+                           },
+"fail_payment":
+{ Args: { "p_payment": string }; Returns: undefined
+                           },
+"fail_subscription":
+{ Args: { "p_subscription": string }; Returns: undefined
                            },
 "level_status":
 { Args: { "p_level": string,"p_user"?: string }; Returns: {
@@ -574,6 +635,9 @@ isOneToOne: false
                            },
 "record_app_error":
 { Args: { "p_digest"?: string,"p_fingerprint": string,"p_kind": string,"p_message": string,"p_route": string }; Returns: undefined
+                           },
+"refund_payment":
+{ Args: { "p_intent": string }; Returns: undefined
                            },
 "register_support_attempt":
 { Args: { "p_ok": boolean,"p_session": string,"p_user": string }; Returns: string
@@ -669,15 +733,24 @@ isOneToOne: false
 "set_user_role":
 { Args: { "p_role": Database["public"]['Enums']["user_role"],"p_user": string }; Returns: undefined
                            },
+"settle_invoice":
+{ Args: { "p_amount": number,"p_intent": string,"p_invoice": string,"p_period_end": string,"p_subscription": string }; Returns: undefined
+                           },
+"settle_payment":
+{ Args: { "p_amount": number,"p_intent": string,"p_payment": string,"p_shipping"?: Json }; Returns: undefined
+                           },
 "submit_practice":
 { Args: { "p_note": string,"p_paths": (string)[],"p_practice": string }; Returns: string
                            },
 "support_unlocked":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"sync_subscription":
+{ Args: { "p_cancel_at": string,"p_customer": string,"p_period_end": string,"p_status": Database["public"]['Enums']["subscription_status"],"p_stripe_subscription": string,"p_subscription": string }; Returns: undefined
                            }
           }
           Enums: {
-            "content_kind": "course"|"level"|"module"|"lesson"|"video"|"guide"|"practice"|"product","order_status": "pending"|"paid"|"fulfilled"|"cancelled"|"refunded","payment_status": "pending"|"paid"|"failed"|"refunded","submission_status": "submitted"|"approved"|"rejected","ticket_category": "account"|"classes"|"practices"|"payments"|"shop"|"other","ticket_priority": "low"|"normal"|"high","ticket_status": "open"|"in_progress"|"resolved","user_role": "client"|"admin"|"support","video_source": "storage"|"external"
+            "content_kind": "course"|"level"|"module"|"lesson"|"video"|"guide"|"practice"|"product","order_status": "pending"|"paid"|"fulfilled"|"cancelled"|"refunded","payment_status": "pending"|"paid"|"failed"|"refunded","submission_status": "submitted"|"approved"|"rejected","subscription_status": "pending"|"active"|"past_due"|"cancelled","ticket_category": "account"|"classes"|"practices"|"payments"|"shop"|"other","ticket_priority": "low"|"normal"|"high","ticket_status": "open"|"in_progress"|"resolved","user_role": "client"|"admin"|"support","video_source": "storage"|"external"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -793,7 +866,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "content_kind": ["course", "level", "module", "lesson", "video", "guide", "practice", "product"],"order_status": ["pending", "paid", "fulfilled", "cancelled", "refunded"],"payment_status": ["pending", "paid", "failed", "refunded"],"submission_status": ["submitted", "approved", "rejected"],"ticket_category": ["account", "classes", "practices", "payments", "shop", "other"],"ticket_priority": ["low", "normal", "high"],"ticket_status": ["open", "in_progress", "resolved"],"user_role": ["client", "admin", "support"],"video_source": ["storage", "external"]
+            "content_kind": ["course", "level", "module", "lesson", "video", "guide", "practice", "product"],"order_status": ["pending", "paid", "fulfilled", "cancelled", "refunded"],"payment_status": ["pending", "paid", "failed", "refunded"],"submission_status": ["submitted", "approved", "rejected"],"subscription_status": ["pending", "active", "past_due", "cancelled"],"ticket_category": ["account", "classes", "practices", "payments", "shop", "other"],"ticket_priority": ["low", "normal", "high"],"ticket_status": ["open", "in_progress", "resolved"],"user_role": ["client", "admin", "support"],"video_source": ["storage", "external"]
           }
         }
 } as const

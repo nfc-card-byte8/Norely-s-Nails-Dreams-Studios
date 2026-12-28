@@ -112,6 +112,12 @@ export async function deleteClient(id: string): Promise<FormState> {
   if (profile.error) return failed(profile.error);
   if (profile.data.role === "admin") return { error: "Es una cuenta de administración. Cámbiala antes a cliente." };
 
+  // La base de datos también lo impide, pero la baja de la cuenta no devuelve su mensaje.
+  const { count, error: unread } = await db.from("subscriptions").select("*", { count: "exact", head: true })
+    .eq("user_id", id).in("status", ["active", "past_due"]);
+  if (unread) return failed(unread);
+  if (count) return { error: "Tiene una cuota mensual en marcha. Cancélala antes en Stripe, o le seguiría cobrando." };
+
   // Las rutas se leen antes: al borrar la cuenta desaparecen sus entregas.
   const files = await db.from("submission_files").select("storage_path, practice_submissions!inner(user_id)")
     .eq("practice_submissions.user_id", id);

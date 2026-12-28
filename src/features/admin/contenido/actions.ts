@@ -47,9 +47,9 @@ export async function createContent(kind: ContentKind, parentId: string | null, 
 
 const published = checkbox;
 const SCHEMAS = {
-  course: z.object({ title, summary, description: longText, price_cents: price, published }),
-  level: z.object({ title, summary, price_cents: price, published }),
-  module: z.object({ title, summary, price_cents: price, published }),
+  course: z.object({ title, summary, description: longText, price_cents: price, monthly_price_cents: price, published }),
+  level: z.object({ title, summary, price_cents: price, monthly_price_cents: price, published }),
+  module: z.object({ title, summary, price_cents: price, monthly_price_cents: price, published }),
   lesson: z.object({ title, summary, body: longText, published }),
   video: z.object({ title }),
   guide: z.object({ title }),
