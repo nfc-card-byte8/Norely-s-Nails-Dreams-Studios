@@ -6,6 +6,7 @@ const LINKS = [
   { href: "/cursos", label: "Cursos" },
   { href: "/tienda", label: "Tienda" },
   { href: "/contacto", label: "Contacto" },
+  { href: "/ayuda", label: "Ayuda" },
   { href: "/soporte", label: "Soporte técnico" },
 ];
 
