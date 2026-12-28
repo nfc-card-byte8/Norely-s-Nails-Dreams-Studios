@@ -1,4 +1,5 @@
 import "server-only";
+import { getCurrentUser } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { externalVideo, type VideoEmbed } from "./video";
 import { buildCourse, type Course } from "./syllabus";
@@ -6,18 +7,17 @@ import { buildCourse, type Course } from "./syllabus";
 /** Margen para ver un vídeo largo con pausas. El reproductor pide otro enlace si vence. */
 const VIDEO_URL_SECONDS = 2 * 60 * 60;
 
-/** Temario publicado con el avance y los módulos abiertos de quien está conectada. */
+/** Temario publicado, más lo oculto que ya tenía pagado, con el avance y los módulos abiertos de quien está conectada. */
 export async function getCourses(userId: string, slug?: string): Promise<Course[]> {
   const supabase = await createClient();
   let query = supabase
     .from("courses")
     .select(
-      `id, slug, title, summary, position, published, price_cents, currency,
-       levels(id, title, summary, position, published, price_cents, currency,
-         modules(id, title, summary, position, published, price_cents, currency,
+      `id, slug, title, summary, position, published, price_cents, monthly_price_cents, currency,
+       levels(id, title, summary, position, published, price_cents, monthly_price_cents, currency,
+         modules(id, title, summary, position, published, price_cents, monthly_price_cents, currency,
            lessons(id, title, summary, position, published)))`,
     )
-    .eq("published", true)
     .order("position");
   if (slug) query = query.eq("slug", slug);
 
@@ -32,7 +32,11 @@ export async function getCourses(userId: string, slug?: string): Promise<Course[
 
   const done = new Set(progress.data.map((p) => p.lesson_id));
   const open = new Set(modules.data);
-  return courses.data.map((course) => buildCourse(course, done, open));
+  // Administración tiene abierto todo, también los borradores; aquí lo ve como una alumna.
+  const keepHidden = (await getCurrentUser())?.role !== "admin";
+  return courses.data
+    .map((course) => buildCourse(course, done, open, keepHidden))
+    .filter((course) => course.published || (keepHidden && course.open));
 }
 
 export type LessonVideo = { id: string; title: string; embed: VideoEmbed | null };

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildCourse, nextLesson, paymentOptions, percent, type CourseRow } from "./syllabus";
 
-const row = (id: string, position = 0, published = true) => ({ id, title: id, summary: "", position, published, price_cents: null, currency: "eur" });
+const row = (id: string, position = 0, published = true) => ({ id, title: id, summary: "", position, published, price_cents: null, monthly_price_cents: null, currency: "eur" });
 const course: CourseRow = {
   ...row("curso"),
   slug: "curso",
@@ -31,6 +31,16 @@ describe("buildCourse", () => {
     expect(half.levels[0]).toMatchObject({ done: 2, total: 3, completed: false });
     expect(percent(half.levels[0])).toBe(67);
     expect(buildCourse(course, new Set(["c1", "c2", "c3"]), new Set()).levels[0].completed).toBe(true);
+  });
+
+  it("conserva lo oculto que ya se pagó, sin contarlo para el nivel ni volver a venderlo", () => {
+    const built = buildCourse(course, new Set(), new Set(["oculto"]));
+    expect(built.levels[0].modules.map((m) => m.id)).toEqual(["oculto", "m1", "m2"]);
+    expect(built.levels[0].total).toBe(3);
+    expect(buildCourse(course, new Set(), new Set(["oculto"]), false).levels[0].modules.map((m) => m.id)).toEqual(["m1", "m2"]);
+    const hidden = buildCourse({ ...course, published: false }, new Set(), new Set(["m1"]));
+    expect(hidden.open).toBe(true);
+    expect(paymentOptions(hidden)).toEqual([]);
   });
 
   it("no da por completado un nivel vacío", () => {

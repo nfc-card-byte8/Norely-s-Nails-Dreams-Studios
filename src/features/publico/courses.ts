@@ -15,7 +15,7 @@ export async function listCourses() {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("courses")
-    .select("id, slug, title, summary, cover_path, price_cents, currency, levels(id, title)")
+    .select("id, slug, title, summary, cover_path, price_cents, monthly_price_cents, currency, levels(id, title)")
     .eq("published", true)
     .eq("levels.published", true)
     .order("position")
@@ -30,9 +30,9 @@ export const getCourse = cache(async (slug: string) => {
   const { data, error } = await supabase
     .from("courses")
     .select(
-      `id, slug, title, summary, description, cover_path, price_cents, currency,
-       levels(id, title, summary, price_cents, currency,
-         modules(id, title, summary, price_cents, currency,
+      `id, slug, title, summary, description, cover_path, price_cents, monthly_price_cents, currency,
+       levels(id, title, summary, price_cents, monthly_price_cents, currency,
+         modules(id, title, summary, price_cents, monthly_price_cents, currency,
            lessons(id, title)))`,
     )
     .eq("slug", slug)

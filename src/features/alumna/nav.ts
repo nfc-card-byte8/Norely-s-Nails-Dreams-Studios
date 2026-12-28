@@ -6,5 +6,6 @@ export const areaName = "Área de alumnas";
 export const nav: NavItem[] = [
   { href: "/alumna", label: "Mis cursos" },
   { href: "/alumna/practicas", label: "Prácticas" },
+  { href: "/alumna/cuotas", label: "Mis cuotas" },
   { href: "/alumna/certificados", label: "Certificados" },
 ];
