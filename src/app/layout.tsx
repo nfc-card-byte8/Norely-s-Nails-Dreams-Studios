@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Albert_Sans, Italiana } from "next/font/google";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const italiana = Italiana({ weight: "400", subsets: ["latin"], variable: "--font-italiana" });
 const albert = Albert_Sans({ subsets: ["latin"], variable: "--font-albert" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(siteUrl()),
   openGraph: { siteName: "Norely's Nails Dreams Studios", locale: "es_ES", type: "website" },
   title: {
     default: "Norely's Nails Dreams Studios",
