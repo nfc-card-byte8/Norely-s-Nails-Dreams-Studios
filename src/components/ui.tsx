@@ -28,6 +28,7 @@ export function ButtonLink({ variant = "negro", className = "", ...props }: Comp
 export function Field({
   label,
   name,
+  id = name,
   hint,
   error,
   ...props
@@ -35,19 +36,19 @@ export function Field({
   const note = error ?? hint;
   return (
     <div>
-      <label htmlFor={name} className="mb-1.5 block font-semibold">
+      <label htmlFor={id} className="mb-1.5 block font-semibold">
         {label}
       </label>
       <input
-        id={name}
+        id={id}
         name={name}
         aria-invalid={error ? true : undefined}
-        aria-describedby={note ? `${name}-nota` : undefined}
+        aria-describedby={note ? `${id}-nota` : undefined}
         className={`min-h-11 w-full rounded-md border bg-hueso-claro px-3 py-2 ${error ? "border-lacre" : "border-campo"}`}
         {...props}
       />
       {note && (
-        <p id={`${name}-nota`} className={`mt-1.5 text-sm ${error ? "text-lacre" : "text-tinta-suave"}`}>
+        <p id={`${id}-nota`} className={`mt-1.5 text-sm ${error ? "text-lacre" : "text-tinta-suave"}`}>
           {note}
         </p>
       )}

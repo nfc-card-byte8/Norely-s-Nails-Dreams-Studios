@@ -1,4 +1,3 @@
-
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
 
 export type Database = {
@@ -596,13 +595,29 @@ isOneToOne: false
 "can_access_module":
 { Args: { "p_module": string }; Returns: boolean
                            },
+"certificate_candidates":
+{ Args: { "p_user"?: string }; Returns: {
+              "course_id": string,"email": string,"level_id": string,"student_name": string,"title": string,"user_id": string
+            }[]
+                           },
+"content_impact":
+{ Args: { "p_id": string,"p_kind": Database["public"]['Enums']["content_kind"] }; Returns: {
+              "lessons": number,"outer_students": number,"students": number,"submissions": number
+            }[]
+                           },
 "create_contact_request":
 { Args: { "p_course"?: string,"p_email": string,"p_message": string,"p_name": string,"p_origin"?: string,"p_phone"?: string }; Returns: boolean
+                           },
+"create_content":
+{ Args: { "p_kind": Database["public"]['Enums']["content_kind"],"p_parent"?: string,"p_title": string }; Returns: string
                            },
 "create_order":
 { Args: { "p_items": Json,"p_user": string }; Returns: {
               "order_id": string,"payment_id": string
             }[]
+                           },
+"delete_content":
+{ Args: { "p_id": string,"p_kind": Database["public"]['Enums']["content_kind"] }; Returns: Json
                            },
 "fail_payment":
 { Args: { "p_payment": string }; Returns: undefined
@@ -615,6 +630,9 @@ isOneToOne: false
               "approved": boolean,"completed": boolean
             }[]
                            },
+"move_content":
+{ Args: { "p_id": string,"p_kind": Database["public"]['Enums']["content_kind"],"p_step": number }; Returns: undefined
+                           },
 "record_app_error":
 { Args: { "p_digest"?: string,"p_fingerprint": string,"p_kind": string,"p_message": string,"p_route": string }; Returns: undefined
                            },
@@ -624,6 +642,94 @@ isOneToOne: false
 "register_support_attempt":
 { Args: { "p_ok": boolean,"p_session": string,"p_user": string }; Returns: string
                            },
+"search_certificates":
+{ Args: { "p_query": string }; Returns: {
+              "code": string,
+"course_id": string | null,
+"id": string,
+"issued_at": string,
+"issued_by": string | null,
+"level_id": string | null,
+"revoked_at": string | null,
+"storage_path": string | null,
+"student_name": string,
+"title": string,
+"user_id": string | null
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "certificates"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
+"search_content":
+{ Args: { "p_query": string }; Returns: {
+              "context": string,"id": string,"kind": Database["public"]['Enums']["content_kind"],"published": boolean,"title": string
+            }[]
+                           },
+"search_orders":
+{ Args: { "p_query": string }; Returns: {
+              "created_at": string,
+"currency": string,
+"customer_email": string,
+"id": string,
+"shipping": Json | null,
+"status": Database["public"]['Enums']["order_status"],
+"total_cents": number,
+"updated_at": string,
+"user_id": string | null
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "orders"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
+"search_products":
+{ Args: { "p_query": string }; Returns: {
+              "created_at": string,
+"currency": string,
+"description": string,
+"id": string,
+"image_path": string | null,
+"name": string,
+"position": number,
+"price_cents": number | null,
+"published": boolean,
+"slug": string,
+"stock": number,
+"updated_at": string
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "products"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
+"search_profiles":
+{ Args: { "p_query": string }; Returns: {
+              "created_at": string,"email": string,"full_name": string,"has_access": boolean,"id": string,"phone": string,"role": Database["public"]['Enums']["user_role"]
+            }[]
+                           },
+"search_submissions":
+{ Args: { "p_query": string }; Returns: {
+              "created_at": string,
+"feedback": string,
+"id": string,
+"note": string,
+"practice_id": string,
+"reviewed_at": string | null,
+"reviewed_by": string | null,
+"score": number | null,
+"status": Database["public"]['Enums']["submission_status"],
+"user_id": string
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "practice_submissions"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
 "set_user_role":
 { Args: { "p_role": Database["public"]['Enums']["user_role"],"p_user": string }; Returns: undefined
                            },
@@ -644,7 +750,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "order_status": "pending"|"paid"|"fulfilled"|"cancelled"|"refunded","payment_status": "pending"|"paid"|"failed"|"refunded","submission_status": "submitted"|"approved"|"rejected","subscription_status": "pending"|"active"|"past_due"|"cancelled","ticket_category": "account"|"classes"|"practices"|"payments"|"shop"|"other","ticket_priority": "low"|"normal"|"high","ticket_status": "open"|"in_progress"|"resolved","user_role": "client"|"admin"|"support","video_source": "storage"|"external"
+            "content_kind": "course"|"level"|"module"|"lesson"|"video"|"guide"|"practice"|"product","order_status": "pending"|"paid"|"fulfilled"|"cancelled"|"refunded","payment_status": "pending"|"paid"|"failed"|"refunded","submission_status": "submitted"|"approved"|"rejected","subscription_status": "pending"|"active"|"past_due"|"cancelled","ticket_category": "account"|"classes"|"practices"|"payments"|"shop"|"other","ticket_priority": "low"|"normal"|"high","ticket_status": "open"|"in_progress"|"resolved","user_role": "client"|"admin"|"support","video_source": "storage"|"external"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -760,7 +866,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "order_status": ["pending", "paid", "fulfilled", "cancelled", "refunded"],"payment_status": ["pending", "paid", "failed", "refunded"],"submission_status": ["submitted", "approved", "rejected"],"subscription_status": ["pending", "active", "past_due", "cancelled"],"ticket_category": ["account", "classes", "practices", "payments", "shop", "other"],"ticket_priority": ["low", "normal", "high"],"ticket_status": ["open", "in_progress", "resolved"],"user_role": ["client", "admin", "support"],"video_source": ["storage", "external"]
+            "content_kind": ["course", "level", "module", "lesson", "video", "guide", "practice", "product"],"order_status": ["pending", "paid", "fulfilled", "cancelled", "refunded"],"payment_status": ["pending", "paid", "failed", "refunded"],"submission_status": ["submitted", "approved", "rejected"],"subscription_status": ["pending", "active", "past_due", "cancelled"],"ticket_category": ["account", "classes", "practices", "payments", "shop", "other"],"ticket_priority": ["low", "normal", "high"],"ticket_status": ["open", "in_progress", "resolved"],"user_role": ["client", "admin", "support"],"video_source": ["storage", "external"]
           }
         }
 } as const

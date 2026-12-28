@@ -73,6 +73,13 @@ hace falta, en un cambio pequeño. El menú de cada área está en su `nav.ts`.
   enlaces firmados de corta duración. En el plan gratuito cada archivo admite 50 MB; un vídeo mayor va como
   `source = 'external'`.
 
+## Panel de administración
+
+- Los formularios usan `ActionForm` y sus campos (`src/features/admin/form.tsx`); lo que borra, `ConfirmButton`.
+- Crear, ordenar y eliminar contenido pasa por `create_content`, `move_content` y `delete_content`. Un tipo nuevo se añade
+  en `private.content_table` y en `src/features/admin/contenido/kinds.ts`.
+- Los archivos van del navegador al depósito con un permiso firmado, sin pasar por el servidor.
+
 ## Pagos
 
 - Para cobrar contenido, enlaza a `/pagar/{course|level|module}/{id}?volver=/ruta` o usa `CoursePayment`.

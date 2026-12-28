@@ -1,0 +1,8 @@
+<div style="font-family: Georgia, serif; color: #0a0a0a; max-width: 32rem">
+  <h1 style="font-weight: 400">Ya tienes cuenta</h1>
+  <p>Norely's Nails Dreams Studios te ha creado una cuenta. Elige tu contraseña para entrar.</p>
+  <p>
+    <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=invite&next=/nueva-clave" style="display: inline-block; background: #0a0a0a; color: #e3c878; padding: 0.8rem 1.4rem; text-decoration: none">Elegir contraseña</a>
+  </p>
+  <p>El enlace caduca. Si ya no funciona, pide otro en <a href="{{ .SiteURL }}/recuperar">{{ .SiteURL }}/recuperar</a> con este mismo correo.</p>
+</div>

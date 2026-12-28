@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 
 const nextConfig: NextConfig = {
+  // Letras y sellos con los que se crea el PDF de los certificados.
+  outputFileTracingIncludes: { "/admin/**": ["./src/features/admin/certificados/assets/*"] },
   images: {
     remotePatterns: supabaseUrl ? [new URL("/storage/v1/object/public/public-media/**", supabaseUrl)] : [],
     // Next.js no optimiza imágenes de direcciones locales. Solo hace falta con Supabase en local.
