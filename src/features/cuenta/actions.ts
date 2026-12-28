@@ -1,5 +1,6 @@
 "use server";
 
+import type { EmailOtpType } from "@supabase/supabase-js";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -111,6 +112,23 @@ export async function updatePassword(_: FormState, form: FormData): Promise<Form
   // Quien tuviera la contraseña anterior deja de estar dentro.
   await supabase.auth.signOut({ scope: "others" });
   redirect(areaHome[user.role]);
+}
+
+const LINK_TYPES: EmailOtpType[] = ["email", "recovery", "email_change", "invite"];
+
+/** Gasta el enlace de un correo y abre la sesión. */
+export async function confirmLink(form: FormData) {
+  const token_hash = text(form, "token_hash");
+  const type = LINK_TYPES.find((t) => t === form.get("type"));
+  if (supabaseEnv && token_hash && type) {
+    const supabase = await createClient();
+    const { error } = await supabase.auth.verifyOtp({ type, token_hash });
+    if (!error) {
+      revalidatePath("/", "layout");
+      redirect(safeNext(form.get("next")) ?? "/alumna");
+    }
+  }
+  redirect("/entrar?enlace=caducado");
 }
 
 export async function signOut() {

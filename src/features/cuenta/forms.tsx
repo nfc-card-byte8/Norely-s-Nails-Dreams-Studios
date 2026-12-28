@@ -28,10 +28,17 @@ export function SignUpForm() {
   const [state, action] = useActionState(signUp, EMPTY);
   if (state.done) {
     return (
-      <Notice>
-        Revisa tu correo {state.values?.email} y pulsa el enlace para activar la cuenta. Si no llega en unos minutos,
-        mira en la carpeta de spam.
-      </Notice>
+      <div className="space-y-5">
+        <Notice>
+          Revisa tu correo {state.values?.email} y pulsa el enlace para activar la cuenta. Si no llega en unos minutos,
+          mira en la carpeta de spam.
+        </Notice>
+        {/* Se dice siempre, exista o no la cuenta, para no revelar quién la tiene. */}
+        <p className="text-tinta-suave">
+          Si ya te habías registrado antes con este correo, sigue valiendo la contraseña de la primera vez. ¿No la
+          recuerdas? <Link href="/recuperar" className={LINK}>Crea una nueva</Link>
+        </p>
+      </div>
     );
   }
   return (

@@ -30,7 +30,8 @@ export default function AcademyPage() {
       <section className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
         <h2 className="text-titular-m">Cómo se organiza la formación</h2>
         <p className="mt-3 max-w-prose text-lg text-tinta-suave">
-          Puedes apuntarte al curso entero, a un nivel o a un solo módulo.
+          Puedes apuntarte al curso entero, a un nivel o a un solo módulo. Las prácticas y el certificado piden el nivel
+          completo.
         </p>
         {/* Cada pieza está dentro de la anterior, y el dibujo lo dice. */}
         <dl className="mt-10 max-w-3xl">

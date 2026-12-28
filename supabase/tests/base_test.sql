@@ -33,6 +33,8 @@ insert into public.practices (id, level_id, title, published) values
   ('50000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000001', 'Práctica 1', true);
 insert into public.access_grants (user_id, module_id) values
   ('00000000-0000-0000-0000-000000000002', '30000000-0000-0000-0000-000000000001');
+insert into public.lesson_guides (lesson_id, title, storage_path) values
+  ('40000000-0000-0000-0000-000000000001', 'Guía A', '40000000-0000-0000-0000-000000000001/guia.pdf');
 insert into storage.objects (bucket_id, name) values
   ('lesson-guides', '40000000-0000-0000-0000-000000000001/guia.pdf');
 
@@ -82,7 +84,8 @@ reset role;
 -- Alumna con un módulo pagado
 select tests.login(2);
 select results_eq('select body from public.lesson_contents', array['contenido A'], 've solo el módulo pagado');
-select is((select count(*)::int from storage.objects), 1, 've la guía de su módulo');
+select is((select count(*)::int from storage.objects), 0, 'el original de la guía no se baja directamente');
+select is((select count(*)::int from public.lesson_guides), 1, 've la guía de su módulo');
 select lives_ok($$insert into public.lesson_progress (user_id, lesson_id)
   values (auth.uid(), '40000000-0000-0000-0000-000000000001')$$, 'marca su clase');
 select throws_ok($$insert into public.practice_submissions (practice_id, user_id)
